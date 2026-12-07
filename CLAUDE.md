@@ -48,4 +48,4 @@ headline numbers; publishing needs Jones's "push and merge" there):**
   Cylinder propane goes in the #3 calculator as a user input, not here.
 
 **Four-axes answers (standard Part 2c):** actively developed, one writer
-for now, not in a syncing folder, published to `sear-labs` (private).
+for now, not in a syncing folder, published to `sear-labs` (public since 2026-12-07, Jones: "push the tools public"; full history checked first).
