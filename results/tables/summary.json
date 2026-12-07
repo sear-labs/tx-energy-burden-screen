@@ -1,0 +1,41 @@
+{
+  "counties": [
+    "Dallas",
+    "Tarrant",
+    "Johnson"
+  ],
+  "tracts": 1129,
+  "households": 1776450,
+  "low_income_households": 751882,
+  "low_income_high_burden_households": 326323,
+  "burden_all": 0.0226,
+  "burden_low_income": 0.0568,
+  "lihtc_properties": 444,
+  "lihtc_low_income_units": 57021,
+  "payoff_per_low_income_household": {
+    "weatherization": 319.8,
+    "heat_pump": 294.1
+  },
+  "by_county": {
+    "Dallas": {
+      "low_income_households": 440067,
+      "low_income_high_burden_households": 184733,
+      "lihtc_properties": 237
+    },
+    "Johnson": {
+      "low_income_households": 24537,
+      "low_income_high_burden_households": 11948,
+      "lihtc_properties": 20
+    },
+    "Tarrant": {
+      "low_income_households": 287278,
+      "low_income_high_burden_households": 129642,
+      "lihtc_properties": 187
+    }
+  },
+  "sources": {
+    "lead": "https://data.openei.org/files/6219/TX-2022-LEAD-data.zip",
+    "lihtc": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0",
+    "savings": "resstock_2025_r1_amy2018"
+  }
+}

@@ -1,0 +1,91 @@
+county,county_fips,housing_type,heating_fuel,measure,resstock_release,upgrade,elec_kwh_baseline,elec_kwh_post,gas_therm_baseline,gas_therm_post,elec_pct_saving,gas_pct_saving,n_samples,sample_scope,quality
+Dallas,113,mobile_home,Electricity,weatherization,resstock_2025_r1_amy2018,15,16481.07,15283.29,10.94,10.94,0.07,0.0,54,county,simulated
+Dallas,113,mobile_home,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,10440.88,9892.54,292.98,249.02,0.05,0.15,21,climate zone 3A (county had 7),simulated
+Dallas,113,mobile_home,all,weatherization,resstock_2025_r1_amy2018,15,16109.59,14929.74,47.39,40.11,0.07,0.15,61,county,simulated
+Dallas,113,multifamily_2_4,Electricity,weatherization,resstock_2025_r1_amy2018,15,10812.96,9729.49,10.68,10.68,0.1,0.0,198,county,simulated
+Dallas,113,multifamily_2_4,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,7846.49,7228.46,250.48,200.32,0.08,0.2,55,climate zone 3A (county had 14),simulated
+Dallas,113,multifamily_2_4,all,weatherization,resstock_2025_r1_amy2018,15,10683.7,9614.7,25.28,23.06,0.1,0.09,212,county,simulated
+Dallas,113,multifamily_5plus,Electricity,weatherization,resstock_2025_r1_amy2018,15,7873.86,7362.29,17.53,17.51,0.06,0.0,1311,county,simulated
+Dallas,113,multifamily_5plus,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,5731.39,5511.97,145.96,130.35,0.04,0.11,83,county,simulated
+Dallas,113,multifamily_5plus,all,weatherization,resstock_2025_r1_amy2018,15,7742.13,7248.25,25.16,24.22,0.06,0.04,1395,county,simulated
+Dallas,113,single_family_attached,Electricity,weatherization,resstock_2025_r1_amy2018,15,13927.01,11200.51,15.42,15.39,0.2,0.0,96,county,simulated
+Dallas,113,single_family_attached,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,10794.95,9534.38,288.59,180.69,0.12,0.37,37,county,simulated
+Dallas,113,single_family_attached,all,weatherization,resstock_2025_r1_amy2018,15,13055.69,10737.0,91.41,61.37,0.18,0.33,133,county,simulated
+Dallas,113,single_family_detached,Electricity,weatherization,resstock_2025_r1_amy2018,15,22530.19,17316.26,25.16,25.12,0.23,0.0,886,county,simulated
+Dallas,113,single_family_detached,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,16973.03,13987.37,504.98,312.68,0.18,0.38,1264,county,simulated
+Dallas,113,single_family_detached,all,weatherization,resstock_2025_r1_amy2018,15,19250.36,15351.0,306.72,193.85,0.2,0.37,2154,county,simulated
+Tarrant,439,mobile_home,Electricity,weatherization,resstock_2025_r1_amy2018,15,18739.03,17335.54,13.39,13.38,0.07,0.0,46,county,simulated
+Tarrant,439,mobile_home,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,10440.88,9892.54,292.98,249.02,0.05,0.15,21,climate zone 3A (county had 1),simulated
+Tarrant,439,mobile_home,all,weatherization,resstock_2025_r1_amy2018,15,18235.01,16886.8,18.99,17.18,0.07,0.1,48,county,simulated
+Tarrant,439,multifamily_2_4,Electricity,weatherization,resstock_2025_r1_amy2018,15,10687.05,9567.64,16.17,16.15,0.1,0.0,149,county,simulated
+Tarrant,439,multifamily_2_4,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,7846.49,7228.46,250.48,200.32,0.08,0.2,55,climate zone 3A (county had 5),simulated
+Tarrant,439,multifamily_2_4,all,weatherization,resstock_2025_r1_amy2018,15,10547.77,9442.13,23.73,21.05,0.1,0.11,154,county,simulated
+Tarrant,439,multifamily_5plus,Electricity,weatherization,resstock_2025_r1_amy2018,15,7587.48,7118.91,17.16,17.15,0.06,0.0,653,county,simulated
+Tarrant,439,multifamily_5plus,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,5651.16,5438.12,149.81,133.06,0.04,0.11,143,climate zone 3A (county had 23),simulated
+Tarrant,439,multifamily_5plus,all,weatherization,resstock_2025_r1_amy2018,15,7511.07,7048.62,21.76,20.93,0.06,0.04,676,county,simulated
+Tarrant,439,single_family_attached,Electricity,weatherization,resstock_2025_r1_amy2018,15,13206.37,10119.3,13.2,13.18,0.23,0.0,81,county,simulated
+Tarrant,439,single_family_attached,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,10931.6,9656.98,291.39,184.7,0.12,0.37,71,climate zone 3A (county had 9),simulated
+Tarrant,439,single_family_attached,all,weatherization,resstock_2025_r1_amy2018,15,12872.94,9960.36,44.08,30.06,0.23,0.32,90,county,simulated
+Tarrant,439,single_family_detached,Electricity,weatherization,resstock_2025_r1_amy2018,15,22882.07,17929.95,26.76,26.71,0.22,0.0,1082,county,simulated
+Tarrant,439,single_family_detached,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,15954.13,13543.63,499.8,326.66,0.15,0.35,941,county,simulated
+Tarrant,439,single_family_detached,all,weatherization,resstock_2025_r1_amy2018,15,19640.62,15878.07,245.68,165.51,0.19,0.33,2033,county,simulated
+Johnson,251,mobile_home,Electricity,weatherization,resstock_2025_r1_amy2018,15,15883.47,15040.02,29.14,29.14,0.05,-0.0,44,county,simulated
+Johnson,251,mobile_home,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,10440.88,9892.54,292.98,249.02,0.05,0.15,21,climate zone 3A (county had 0),simulated
+Johnson,251,mobile_home,all,weatherization,resstock_2025_r1_amy2018,15,15622.61,14824.93,27.28,27.28,0.05,-0.0,47,county,simulated
+Johnson,251,multifamily_2_4,Electricity,weatherization,resstock_2025_r1_amy2018,15,10620.79,9557.73,12.16,12.15,0.1,0.0,609,climate zone 3A (county had 11),simulated
+Johnson,251,multifamily_2_4,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,7846.49,7228.46,250.48,200.32,0.08,0.2,55,climate zone 3A (county had 0),simulated
+Johnson,251,multifamily_2_4,all,weatherization,resstock_2025_r1_amy2018,15,10390.99,9364.79,31.9,27.74,0.1,0.13,664,climate zone 3A (county had 11),simulated
+Johnson,251,multifamily_5plus,Electricity,weatherization,resstock_2025_r1_amy2018,15,7816.68,7342.41,17.58,17.57,0.06,0.0,2823,climate zone 3A (county had 14),simulated
+Johnson,251,multifamily_5plus,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,5651.16,5438.12,149.81,133.06,0.04,0.11,143,climate zone 3A (county had 0),simulated
+Johnson,251,multifamily_5plus,all,weatherization,resstock_2025_r1_amy2018,15,7710.33,7248.77,23.95,23.13,0.06,0.03,2967,climate zone 3A (county had 14),simulated
+Johnson,251,single_family_attached,Electricity,weatherization,resstock_2025_r1_amy2018,15,13645.14,10843.06,15.56,15.54,0.21,0.0,283,climate zone 3A (county had 2),simulated
+Johnson,251,single_family_attached,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,10931.6,9656.98,291.39,184.7,0.12,0.37,71,climate zone 3A (county had 0),simulated
+Johnson,251,single_family_attached,all,weatherization,resstock_2025_r1_amy2018,15,13100.9,10605.17,70.88,49.47,0.19,0.3,354,climate zone 3A (county had 2),simulated
+Johnson,251,single_family_detached,Electricity,weatherization,resstock_2025_r1_amy2018,15,22311.18,17985.98,26.6,26.62,0.19,-0.0,128,county,simulated
+Johnson,251,single_family_detached,Natural Gas,weatherization,resstock_2025_r1_amy2018,15,15723.27,13273.83,509.62,325.28,0.16,0.36,4333,climate zone 3A (county had 29),simulated
+Johnson,251,single_family_detached,all,weatherization,resstock_2025_r1_amy2018,15,20329.7,16691.28,94.17,63.85,0.18,0.32,165,county,simulated
+Dallas,113,mobile_home,Electricity,heat_pump,resstock_2025_r1_amy2018,4,15708.0,13889.92,12.11,12.11,0.12,-0.0,47,county,simulated
+Dallas,113,mobile_home,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,10413.37,10710.6,274.33,99.47,-0.03,0.64,21,climate zone 3A (county had 7),simulated
+Dallas,113,mobile_home,all,heat_pump,resstock_2025_r1_amy2018,4,15388.58,13789.79,53.13,22.67,0.1,0.57,54,county,simulated
+Dallas,113,multifamily_2_4,Electricity,heat_pump,resstock_2025_r1_amy2018,4,11218.39,9787.97,11.8,11.8,0.13,-0.0,151,county,simulated
+Dallas,113,multifamily_2_4,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,8564.45,9019.13,262.53,95.64,-0.05,0.64,30,climate zone 3A (county had 9),simulated
+Dallas,113,multifamily_2_4,all,heat_pump,resstock_2025_r1_amy2018,4,11101.69,9749.95,23.21,18.2,0.12,0.22,160,county,simulated
+Dallas,113,multifamily_5plus,Electricity,heat_pump,resstock_2025_r1_amy2018,4,8024.96,7225.06,16.46,16.53,0.1,-0.0,969,county,simulated
+Dallas,113,multifamily_5plus,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,5627.28,5267.34,138.07,107.26,0.06,0.22,45,county,simulated
+Dallas,113,multifamily_5plus,all,heat_pump,resstock_2025_r1_amy2018,4,7918.56,7138.18,21.86,20.55,0.1,0.06,1014,county,simulated
+Dallas,113,single_family_attached,Electricity,heat_pump,resstock_2025_r1_amy2018,4,14535.76,12379.51,14.57,14.67,0.15,-0.01,81,county,simulated
+Dallas,113,single_family_attached,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,10824.21,12103.58,287.01,112.01,-0.12,0.61,38,county,simulated
+Dallas,113,single_family_attached,all,heat_pump,resstock_2025_r1_amy2018,4,13350.56,12291.4,101.56,45.75,0.08,0.55,119,county,simulated
+Dallas,113,single_family_detached,Electricity,heat_pump,resstock_2025_r1_amy2018,4,23654.39,19168.95,25.16,25.19,0.19,-0.0,721,county,simulated
+Dallas,113,single_family_detached,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,17431.86,18930.81,503.66,142.12,-0.09,0.72,1176,county,simulated
+Dallas,113,single_family_detached,all,heat_pump,resstock_2025_r1_amy2018,4,19793.68,19018.82,321.49,97.6,0.04,0.7,1899,county,simulated
+Tarrant,439,mobile_home,Electricity,heat_pump,resstock_2025_r1_amy2018,4,17251.85,14449.49,14.14,14.14,0.16,-0.0,41,county,simulated
+Tarrant,439,mobile_home,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,10413.37,10710.6,274.33,99.47,-0.03,0.64,21,climate zone 3A (county had 1),simulated
+Tarrant,439,mobile_home,all,heat_pump,resstock_2025_r1_amy2018,4,16758.4,14233.24,20.35,15.43,0.15,0.24,43,county,simulated
+Tarrant,439,multifamily_2_4,Electricity,heat_pump,resstock_2025_r1_amy2018,4,11060.97,9261.99,15.51,15.52,0.16,-0.0,121,county,simulated
+Tarrant,439,multifamily_2_4,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,8564.45,9019.13,262.53,95.64,-0.05,0.64,30,climate zone 3A (county had 3),simulated
+Tarrant,439,multifamily_2_4,all,heat_pump,resstock_2025_r1_amy2018,4,10989.15,9249.19,23.55,17.79,0.16,0.24,124,county,simulated
+Tarrant,439,multifamily_5plus,Electricity,heat_pump,resstock_2025_r1_amy2018,4,7732.34,6934.81,16.71,16.71,0.1,-0.0,456,county,simulated
+Tarrant,439,multifamily_5plus,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,5550.22,5297.33,145.98,106.33,0.05,0.27,87,climate zone 3A (county had 19),simulated
+Tarrant,439,multifamily_5plus,all,heat_pump,resstock_2025_r1_amy2018,4,7642.01,6876.01,22.33,19.79,0.1,0.11,475,county,simulated
+Tarrant,439,single_family_attached,Electricity,heat_pump,resstock_2025_r1_amy2018,4,13853.38,11444.0,11.98,11.98,0.17,-0.0,73,county,simulated
+Tarrant,439,single_family_attached,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,10949.79,11868.42,288.41,104.53,-0.08,0.64,72,climate zone 3A (county had 8),simulated
+Tarrant,439,single_family_attached,all,heat_pump,resstock_2025_r1_amy2018,4,13518.83,11454.36,41.61,19.87,0.15,0.52,81,county,simulated
+Tarrant,439,single_family_detached,Electricity,heat_pump,resstock_2025_r1_amy2018,4,23607.13,19062.35,26.14,26.16,0.19,-0.0,934,county,simulated
+Tarrant,439,single_family_detached,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,16384.33,17736.17,494.31,150.64,-0.08,0.7,885,county,simulated
+Tarrant,439,single_family_detached,all,heat_pump,resstock_2025_r1_amy2018,4,20074.61,18409.26,252.85,86.39,0.08,0.66,1827,county,simulated
+Johnson,251,mobile_home,Electricity,heat_pump,resstock_2025_r1_amy2018,4,16010.65,13921.38,29.22,29.26,0.13,-0.0,40,county,simulated
+Johnson,251,mobile_home,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,10413.37,10710.6,274.33,99.47,-0.03,0.64,21,climate zone 3A (county had 0),simulated
+Johnson,251,mobile_home,all,heat_pump,resstock_2025_r1_amy2018,4,15716.65,13964.67,27.18,27.22,0.11,-0.0,43,county,simulated
+Johnson,251,multifamily_2_4,Electricity,heat_pump,resstock_2025_r1_amy2018,4,10830.88,9210.38,12.06,12.06,0.15,-0.0,472,climate zone 3A (county had 7),simulated
+Johnson,251,multifamily_2_4,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,8564.45,9019.13,262.53,95.64,-0.05,0.64,30,climate zone 3A (county had 0),simulated
+Johnson,251,multifamily_2_4,all,heat_pump,resstock_2025_r1_amy2018,4,10695.44,9198.95,27.03,17.06,0.14,0.37,502,climate zone 3A (county had 7),simulated
+Johnson,251,multifamily_5plus,Electricity,heat_pump,resstock_2025_r1_amy2018,4,7974.99,7163.73,17.01,17.05,0.1,-0.0,2048,climate zone 3A (county had 11),simulated
+Johnson,251,multifamily_5plus,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,5550.22,5297.33,145.98,106.33,0.05,0.27,87,climate zone 3A (county had 0),simulated
+Johnson,251,multifamily_5plus,all,heat_pump,resstock_2025_r1_amy2018,4,7876.18,7087.68,22.27,20.69,0.1,0.07,2135,climate zone 3A (county had 11),simulated
+Johnson,251,single_family_attached,Electricity,heat_pump,resstock_2025_r1_amy2018,4,14108.72,11728.18,13.89,13.93,0.17,-0.0,253,climate zone 3A (county had 2),simulated
+Johnson,251,single_family_attached,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,10949.79,11868.42,288.41,104.53,-0.08,0.64,72,climate zone 3A (county had 0),simulated
+Johnson,251,single_family_attached,all,heat_pump,resstock_2025_r1_amy2018,4,13408.9,11759.25,74.71,34.0,0.12,0.54,325,climate zone 3A (county had 2),simulated
+Johnson,251,single_family_detached,Electricity,heat_pump,resstock_2025_r1_amy2018,4,23435.21,19222.38,21.08,21.14,0.18,-0.0,105,county,simulated
+Johnson,251,single_family_detached,Natural Gas,heat_pump,resstock_2025_r1_amy2018,4,16076.34,17662.99,507.78,145.27,-0.1,0.71,4095,climate zone 3A (county had 27),simulated
+Johnson,251,single_family_detached,all,heat_pump,resstock_2025_r1_amy2018,4,20999.52,18485.54,96.96,36.99,0.12,0.62,139,county,simulated

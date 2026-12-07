@@ -1,0 +1,53 @@
+"""Screen tests on small synthetic LEAD-shaped data: no downloads."""
+import pandas as pd
+import pytest
+import yaml
+from pathlib import Path
+
+from tx_energy_burden_screen import screen
+
+CFG = yaml.safe_load(open(Path(__file__).resolve().parents[1] / "config.yaml"))
+
+
+def _lead():
+    # two tracts; tract A has a burdened low-income gas single-family cell and an
+    # unburdened high-income electric apartment cell
+    rows = [
+        ("48113000100", "0-30%", "OWNER 1960-79", "OWNER 1 DETACHED", "OWNER UTILITY GAS", "OWN", 10, 200000, 15000, 5000),
+        ("48113000100", "150%+", "RENTER 2000-19", "RENTER 50+ UNIT", "RENTER ELECTRICITY", "REN", 30, 3000000, 30000, 0),
+        ("48439000200", "30-60%", "RENTER 1980-99", "RENTER 5-9 UNIT", "RENTER ELECTRICITY", "REN", 20, 600000, 24000, 0),
+    ]
+    d = pd.DataFrame(rows, columns=["FIP", "AMI150", "TEN-YBL6", "TEN-BLD", "TEN-HFL", "TEN", "UNITS", "HINCP*UNITS",
+                                    "ELEP*UNITS", "GASP*UNITS"])
+    d["FULP*UNITS"] = 0.0
+    return d
+
+
+def test_tract_table_burden_and_shares():
+    d = screen.prepare(_lead(), CFG)
+    t = screen.tract_table(d, CFG).set_index("tract")
+    a = t.loc["48113000100"]
+    assert a.households == 40 and a.low_income_households == 10
+    assert a.burden_low_income == pytest.approx(20000 / 200000)
+    assert a.burden_all == pytest.approx(50000 / 3200000)
+    assert a.low_income_high_burden_households == 10          # 10% >= 6%
+    assert a.renter_share == pytest.approx(0.75) and a.multifamily_5plus_share == pytest.approx(0.75)
+    assert a.built_before_1980_share == pytest.approx(0.25) and a.electric_heat_share == pytest.approx(0.75)
+    b = t.loc["48439000200"]
+    assert b.burden_low_income == pytest.approx(0.04) and b.low_income_high_burden_households == 0
+
+
+def test_payoff_scales_own_spending_by_resstock_percentages():
+    d = screen.prepare(_lead(), CFG)
+    mix = screen.low_income_mix(d, CFG)
+    assert set(mix.housing_type) == {"single_family_detached", "multifamily_5plus"}
+    pdw = pd.DataFrame([
+        {"county_fips": "113", "housing_type": "single_family_detached", "heating_fuel": "Natural Gas",
+         "measure": "weatherization", "elec_pct_saving": 0.2, "gas_pct_saving": 0.4},
+        {"county_fips": "439", "housing_type": "multifamily_5plus", "heating_fuel": "Electricity",
+         "measure": "weatherization", "elec_pct_saving": 0.05, "gas_pct_saving": 0.0},
+    ])
+    p = screen.tract_payoff(mix, pdw, "weatherization").set_index("tract")
+    # tract A: (15000 * 0.2 + 5000 * 0.4) / 10 households = 500 $/yr
+    assert p.loc["48113000100", "payoff_weatherization_per_low_income_household"] == pytest.approx(500)
+    assert p.loc["48439000200", "payoff_weatherization_total"] == pytest.approx(24000 * 0.05)

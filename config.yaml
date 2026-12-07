@@ -1,0 +1,52 @@
+# tx-energy-burden-screen: every setting the pipeline reads. A scenario change
+# is an edit here, never in code.
+
+counties:            # name: 3-digit county FIPS (Texas, 48)
+  Dallas: "113"
+  Tarrant: "439"
+  Johnson: "251"
+
+lead:
+  # DOE Low-Income Energy Affordability Data (LEAD) Tool, 2022 update.
+  # Ma, O. (2024). OEDI, doi:10.25984/2504170, CC BY 4.0. Area Median Income
+  # bins, census tracts (2020 geography, ACS 2022 5-year basis).
+  url: "https://data.openei.org/files/6219/TX-2022-LEAD-data.zip"
+  member: "TX AMI Census Tracts 2022.csv"
+  low_income_bins: ["0-30%", "30-60%", "60-80%"]     # at or below 80% of Area Median Income
+  high_burden: 0.06                                   # energy cost / income; the common 6% threshold
+
+payoff:
+  # Payoff = each low-income household group's own LEAD electricity and gas
+  # spending x ResStock's percentage saving for its county, housing type and
+  # heating fuel (tx-measure-savings). No price assumption is needed, and the
+  # dollars scale to what these households actually spend. Percentage savings
+  # on the energy part of the bill slightly overstate bill savings where fixed
+  # charges are in LEAD's spending.
+  # Measures from tx-measure-savings (ResStock 2025 R1 AMY2018 upgrades)
+  measures: [weatherization, heat_pump]
+  # LEAD building type -> engine housing type (boats/RVs are dropped)
+  housing_type:
+    "1 DETACHED": single_family_detached
+    "1 ATTACHED": single_family_attached
+    "2 UNIT": multifamily_2_4
+    "3-4 UNIT": multifamily_2_4
+    "5-9 UNIT": multifamily_5plus
+    "10-19 UNIT": multifamily_5plus
+    "20-49 UNIT": multifamily_5plus
+    "50+ UNIT": multifamily_5plus
+    "MOBILE_TRAILER": mobile_home
+  # LEAD heating fuel -> ResStock heating fuel; anything else uses all fuels
+  heating_fuel:
+    "UTILITY GAS": "Natural Gas"
+    "ELECTRICITY": "Electricity"
+
+lihtc:
+  # HUD Low-Income Housing Tax Credit properties, HUD eGIS ArcGIS service.
+  # Contact names and phone numbers are never read or written.
+  service: "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0"
+  fields: [HUD_ID, PROJECT, PROJ_CTY, PROJ_ZIP, N_UNITS, LI_UNITS, YR_PIS, YR_ALLOC, NON_PROF, QCT, DDA,
+           TRGT_POP, TRGT_FAM, TRGT_ELD, LAT, LON]
+
+tracts:
+  # Census cartographic boundary file, 2022 tracts (2020 geography)
+  url: "https://www2.census.gov/geo/tiger/GENZ2022/shp/cb_2022_48_tract_500k.zip"
