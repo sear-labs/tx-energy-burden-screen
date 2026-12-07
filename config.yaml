@@ -4,6 +4,7 @@
 # Statewide: every Texas county (254), at census-tract level (Jones,
 # 2026-12-07). Regions are filtered views with their own tables and maps.
 state_fips: "48"
+state_abbr: TX
 regions:
   # North Central Texas Council of Governments, 16 counties
   nctcog: [Collin, Dallas, Denton, Ellis, Erath, Hood, Hunt, Johnson, Kaufman, Navarro, Palo Pinto, Parker,
@@ -44,11 +45,18 @@ payoff:
     "ELECTRICITY": "Electricity"
 
 lihtc:
-  # HUD Low-Income Housing Tax Credit properties, HUD eGIS ArcGIS service.
-  # Contact names and phone numbers are never read or written.
-  service: "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0"
+  # HUD Low-Income Housing Tax Credit database, 2024 release (properties placed
+  # in service 1987-2024; revised 2026-05-28). huduser.gov does not serve the
+  # zip to scripts: download LIHTCPUB.ZIP by hand from `page` to `zip`.
+  # The public file has no contact names or phone numbers; the street address
+  # (proj_add) is not read.
+  database_year: 2024
+  page: "https://www.huduser.gov/portal/datasets/lihtc/property.html"
+  zip: "data/raw/external/hud_lihtcpub_2024/lihtcpub.zip"
+  member: LIHTCPUB.xlsx
+  sheet: Data
   fields: [HUD_ID, PROJECT, PROJ_CTY, PROJ_ZIP, N_UNITS, LI_UNITS, YR_PIS, YR_ALLOC, NON_PROF, QCT, DDA,
-           TRGT_POP, TRGT_FAM, TRGT_ELD, LAT, LON]
+           TRGT_POP, TRGT_FAM, TRGT_ELD, NONPROG, LAT, LON]
 
 tracts:
   # Census cartographic boundary file, 2022 tracts (2020 geography)

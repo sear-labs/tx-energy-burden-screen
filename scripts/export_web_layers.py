@@ -32,6 +32,7 @@ def lihtc(t: pd.DataFrame) -> None:
              "low_income_units": None if pd.isna(r.LI_UNITS) else int(r.LI_UNITS),
              "year_placed_in_service": None if pd.isna(r.YR_PIS) or r.YR_PIS > 3000 else int(r.YR_PIS),
              "seniors": r.TRGT_ELD == 1,
+             "no_longer_monitored": r.NONPROG == 1,     # out of LIHTC compliance monitoring; may still be affordable
              "tract": r.tract,
              "tract_burden_low_income": None if pd.isna(r.burden_low_income) else round(r.burden_low_income, 3),
              "tract_weatherization_savings_per_year": None if pd.isna(r.payoff_weatherization_per_low_income_household)

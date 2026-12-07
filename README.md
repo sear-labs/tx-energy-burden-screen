@@ -23,7 +23,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - payoff per low-income household and in total, for each measure;
   - tax-credit properties and units in the tract;
   - transportation share of income and cost for two modelled households, and the "home + transportation" figure (see Method).
-- **`lihtc_properties.csv`:** each HUD tax-credit property in Texas (2,824) with units, low-income units, year placed in service, targeting fields, its tract, and the tract's burden and payoff. Contact names and phone numbers are never read.
+- **`lihtc_properties.csv`:** each HUD tax-credit property in Texas with coordinates (2,844 of 2,999) with units, low-income units, year placed in service, targeting fields, whether it is no longer monitored for LIHTC compliance, its tract, and the tract's burden and payoff. The public file carries no contact names or phone numbers, and the street address is not read.
 - **`per_dwelling_savings.csv`:** ResStock percentage savings by county, housing type, heating fuel and measure, from `tx-home-energy-upgrades`.
 - **`summary.json`:** headline numbers for Texas and each region.
 - **`nctcog/`:** the same tables for the 16 NCTCOG counties (Collin, Dallas, Denton, Ellis, Erath, Hood, Hunt, Johnson, Kaufman, Navarro, Palo Pinto, Parker, Rockwall, Somervell, Tarrant, Wise).
@@ -45,7 +45,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 - **Payoff:** each low-income household group's own LEAD electricity and gas spending, times ResStock's percentage saving for its county, housing type and heating fuel. The dollars therefore scale to what these households actually spend, and no price assumption is needed.
   - Where a county has fewer than 30 matching ResStock dwellings, the climate zone is used, and `sample_scope` in `per_dwelling_savings.csv` says so.
   - Percentage savings applied to spending that includes fixed charges slightly overstate bill savings.
-- **Apartment properties:** HUD's Low-Income Housing Tax Credit database (HUD eGIS service), placed in 2020 census tracts by location.
+- **Apartment properties:** HUD's Low-Income Housing Tax Credit database, 2024 release (revised 2026-05-28), placed in 2020 census tracts by location. Texas records run through properties placed in service in 2023 (9 that year; Texas reporting lags, while the national file reaches 2024). 155 Texas records have no coordinates and are left off the map; 558 are no longer monitored for LIHTC compliance, which does not say whether they are still affordable. huduser.gov does not serve the zip to scripts, so `LIHTCPUB.ZIP` is downloaded by hand to the path in `config.yaml` (gitignored); the pipeline reads `LIHTCPUB.xlsx` from it.
 - **Transportation (a separate layer; home energy burden stays the headline):** HUD/DOT Location Affordability Index v3.
   - **What it is:** a model of household transportation cost (owning cars, driving, transit) for fixed household profiles, so tracts differ only by place. Two profiles are used: a family at 80% of Area Median Income (3 people, 1 commuter; 80% is LEAD's low-income line) and a single parent at 50% (3 people, 1 commuter).
   - **Vintage:** LAI v3's inputs are 2012-2016 ACS on 2010 tracts. They are carried to 2020 tracts through the Census 2010-2020 block relationship file, weighted by 2020 housing units. Every output names the vintage.
@@ -62,7 +62,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 | Low-income households above 6% burden | about 2.0 million | about 473,000 |
 | Weatherization payoff per low-income household | about $273/yr | about $318/yr |
 | Heat pump payoff per low-income household | about $259/yr | about $306/yr |
-| Tax-credit properties (low-income units) | 2,824 (254,000) | 605 (71,000) |
+| Tax-credit properties (low-income units) | 2,844 (259,000) | 616 (74,000) |
 | Transportation share of income, family at 80% AMI (LAI v3, 2012-2016) | 26.5% | 23.4% |
 | Same, single parent at 50% AMI | 39.4% | 34.4% |
 | "Home + transportation", low-income households | 32.4% | 28.5% |

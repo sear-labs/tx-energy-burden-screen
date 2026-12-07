@@ -44,25 +44,50 @@ def lead_tracts(cfg: dict) -> pd.DataFrame:
     return d
 
 
+def _xlsx_rows(data: bytes, sheet: str):
+    """Rows of one worksheet as tuples. HUD's LIHTCPUB.xlsx spells a sheet
+    property `synchVertical`, which openpyxl rejects; the attribute is renamed
+    in memory (the downloaded file is not modified)."""
+    import io
+
+    import openpyxl
+    src, buf = zipfile.ZipFile(io.BytesIO(data)), io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as dst:
+        for name in src.namelist():
+            b = src.read(name)
+            if name.startswith("xl/worksheets/"):
+                b = b.replace(b"synchVertical", b"syncVertical").replace(b"synchHorizontal", b"syncHorizontal")
+            dst.writestr(name, b)
+    buf.seek(0)
+    return openpyxl.load_workbook(buf, read_only=True)[sheet].iter_rows(values_only=True)
+
+
 def lihtc_properties(cfg: dict) -> pd.DataFrame:
-    """HUD LIHTC properties in Texas with the configured fields only."""
-    out = CACHE / "hud_lihtc_tx.parquet"
+    """HUD LIHTC database properties in Texas, the configured fields only
+    (renamed to upper case; latitude/longitude become LAT/LON).
+
+    huduser.gov does not serve LIHTCPUB.ZIP to scripts, so it is downloaded
+    by hand from cfg["lihtc"]["page"] to cfg["lihtc"]["zip"]."""
+    c = cfg["lihtc"]
+    out = CACHE / f"hud_lihtcpub_{c['database_year']}_tx.parquet"
     if out.exists():
         return pd.read_parquet(out)
-    url, fields, rows, offset = cfg["lihtc"]["service"] + "/query", ",".join(cfg["lihtc"]["fields"]), [], 0
-    while True:
-        r = requests.get(url, params={"where": "PROJ_ST='TX'", "outFields": fields, "f": "json",
-                                      "resultOffset": offset, "resultRecordCount": 1000}, timeout=120)
-        r.raise_for_status()
-        js = r.json()
-        if "error" in js:
-            raise RuntimeError(js["error"])
-        feats = [f["attributes"] for f in js.get("features", [])]
-        rows += feats
-        if not js.get("exceededTransferLimit") and len(feats) < 1000:
-            break
-        offset += len(feats)
-    d = pd.DataFrame(rows)
+    path = ROOT / c["zip"]
+    if not path.exists():
+        raise FileNotFoundError(f"{path}: download LIHTCPUB.ZIP by hand from {c['page']}")
+    rows = _xlsx_rows(zipfile.ZipFile(path).read(c["member"]), c["sheet"])
+    header = [str(h).strip().lower() for h in next(rows)]
+    want = {f.lower(): f for f in c["fields"] if f not in ("LAT", "LON")}
+    want.update({"latitude": "LAT", "longitude": "LON", "proj_st": "PROJ_ST"})
+    idx = [(header.index(k), v) for k, v in want.items()]        # KeyError-like ValueError if HUD renames a field
+    st = header.index("proj_st")
+    d = pd.DataFrame([{v: r[i] for i, v in idx} for r in rows if r[st] == cfg["state_abbr"]])
+    for col in ("N_UNITS", "LI_UNITS", "YR_PIS", "YR_ALLOC", "NON_PROF", "QCT", "DDA", "TRGT_POP", "TRGT_FAM",
+                "TRGT_ELD", "NONPROG", "LAT", "LON"):
+        if col in d:
+            d[col] = pd.to_numeric(d[col], errors="coerce")
+    d["PROJ_ZIP"] = d.PROJ_ZIP.astype("string").str.zfill(5)
+    d = d.drop(columns="PROJ_ST")
     d.to_parquet(out, index=False)
     return d
 

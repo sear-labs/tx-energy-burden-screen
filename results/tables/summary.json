@@ -8,8 +8,8 @@
     "burden_all_households": 0.022,
     "low_income_high_burden_households": 2019003,
     "burden_low_income": 0.0633,
-    "lihtc_properties": 2824,
-    "lihtc_low_income_units": 254089,
+    "lihtc_properties": 2844,
+    "lihtc_low_income_units": 259262,
     "transport_share_moderate_income_family_hh_weighted": 0.2654,
     "tracts_without_transport": 4,
     "payoff_per_low_income_household": {
@@ -38,8 +38,8 @@
     "burden_all_households": 0.0218,
     "low_income_high_burden_households": 472552,
     "burden_low_income": 0.0585,
-    "lihtc_properties": 605,
-    "lihtc_low_income_units": 71461,
+    "lihtc_properties": 616,
+    "lihtc_low_income_units": 73964,
     "transport_share_moderate_income_family_hh_weighted": 0.2341,
     "tracts_without_transport": 0,
     "payoff_per_low_income_household": {
@@ -61,7 +61,7 @@
   },
   "sources": {
     "lead": "https://data.openei.org/files/6219/TX-2022-LEAD-data.zip",
-    "lihtc": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0",
+    "lihtc": "HUD LIHTC database 2024 (https://www.huduser.gov/portal/datasets/lihtc/property.html)",
     "savings": "resstock_2025_r1_amy2018",
     "transport": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Location_Affordability_Index_v3/FeatureServer/0 (LAI v3, 2012-2016 ACS)"
   }

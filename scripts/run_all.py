@@ -139,7 +139,9 @@ def main() -> None:
         rpts = pts[pts.tract.isin(rt.tract)]
         summary[region] = write_area(rt, rp, rshapes, rpts, cfg, f"{region.upper()} ({len(counties)} counties)",
                                      TABLES / region, f"tract_maps_{region}.png")
-    summary["sources"] = {"lead": cfg["lead"]["url"], "lihtc": cfg["lihtc"]["service"], "savings": rs.DATASET,
+    lc = cfg["lihtc"]
+    summary["sources"] = {"lead": cfg["lead"]["url"], "lihtc": f"HUD LIHTC database {lc['database_year']} ({lc['page']})",
+                          "savings": rs.DATASET,
                           "transport": cfg["transport"]["service"] + " (LAI v3, 2012-2016 ACS)"}
     (TABLES / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
