@@ -6,7 +6,7 @@ Tool #5 of the North Texas screening tools. Status: **0.2.0, statewide with an N
 
 ## Run
 
-    pip install -e ".[pipeline,dev]"    # the pipeline extra installs the private sear-labs/tx-home-energy-upgrades
+    pip install -e ".[pipeline,dev]"    # the pipeline extra installs sear-labs/tx-home-energy-upgrades (public)
     python scripts/run_all.py
 
 Regions, thresholds and measures are in `config.yaml`. `python scripts/export_web.py` writes `results/web/tracts_texas.geojson` (simplified, plain-language fields) for a web map.
