@@ -21,11 +21,11 @@ lead:
 payoff:
   # Payoff = each low-income household group's own LEAD electricity and gas
   # spending x ResStock's percentage saving for its county, housing type and
-  # heating fuel (tx-measure-savings). No price assumption is needed, and the
+  # heating fuel (tx-home-energy-upgrades). No price assumption is needed, and the
   # dollars scale to what these households actually spend. Percentage savings
   # on the energy part of the bill slightly overstate bill savings where fixed
   # charges are in LEAD's spending.
-  # Measures from tx-measure-savings (ResStock 2025 R1 AMY2018 upgrades)
+  # Measures from tx-home-energy-upgrades (ResStock 2025 R1 AMY2018 upgrades)
   measures: [weatherization, heat_pump]
   # LEAD building type -> engine housing type (boats/RVs are dropped)
   housing_type:

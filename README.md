@@ -6,7 +6,7 @@ Tool #5 of the North Texas screening tools. Status: **0.2.0, statewide with an N
 
 ## Run
 
-    pip install -e ".[pipeline,dev]"    # the pipeline extra installs the private sear-labs/tx-measure-savings
+    pip install -e ".[pipeline,dev]"    # the pipeline extra installs the private sear-labs/tx-home-energy-upgrades
     python scripts/run_all.py
 
 Regions, thresholds and measures are in `config.yaml`. `python scripts/export_web.py` writes `results/web/tracts_texas.geojson` (simplified, plain-language fields) for a web map.
@@ -23,7 +23,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - payoff per low-income household and in total, for each measure;
   - tax-credit properties and units in the tract.
 - **`lihtc_properties.csv`:** each HUD tax-credit property in Texas (2,824) with units, low-income units, year placed in service, targeting fields, its tract, and the tract's burden and payoff. Contact names and phone numbers are never read.
-- **`per_dwelling_savings.csv`:** ResStock percentage savings by county, housing type, heating fuel and measure, from `tx-measure-savings`.
+- **`per_dwelling_savings.csv`:** ResStock percentage savings by county, housing type, heating fuel and measure, from `tx-home-energy-upgrades`.
 - **`summary.json`:** headline numbers for Texas and each region.
 - **`nctcog/`:** the same tables for the 16 NCTCOG counties (Collin, Dallas, Denton, Ellis, Erath, Hood, Hunt, Johnson, Kaufman, Navarro, Palo Pinto, Parker, Rockwall, Somervell, Tarrant, Wise).
 
@@ -55,9 +55,9 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 ## Limits
 
 - Tracts, not block groups. Block groups, and an apartment-complex layer from appraisal-district parcels, are next.
-- ResStock percentage savings are for average dwellings. The Green Warriors pilot shows measured savings can differ by season (see `tx-measure-savings`).
+- ResStock percentage savings are for average dwellings. The Green Warriors pilot shows measured savings can differ by season (see `tx-home-energy-upgrades`).
 - No upgrade costs yet, so no payback period.
 
 ## Licence
 
-MIT. Data: DOE LEAD (CC BY 4.0), HUD LIHTC (public), Census TIGER (public), NREL ResStock (via `tx-measure-savings`).
+MIT. Data: DOE LEAD (CC BY 4.0), HUD LIHTC (public), Census TIGER (public), NREL ResStock (via `tx-home-energy-upgrades`).

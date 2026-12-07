@@ -22,7 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # the full pipeline needs the private savings engine; tests do not
-pipeline = ["tx-measure-savings @ git+https://github.com/sear-labs/tx-measure-savings@main"]
+pipeline = ["tx-home-energy-upgrades @ git+https://github.com/sear-labs/tx-home-energy-upgrades@main"]
 dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
 
 [tool.setuptools.packages.find]

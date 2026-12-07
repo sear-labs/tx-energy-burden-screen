@@ -12,7 +12,7 @@ Energy Innovation Fund (Dallas, Tarrant, Johnson; rolling to 2027-03-19).
 (Jones, 2026-12-07); the appraisal-parcel apartment layer goes county by
 county, NCTCOG first. Demo on erickjonesphd.com planned for 2026-12-10 with
 the Website erickjonesphd.com chat.
-Imports `tx-measure-savings` (#3) for percentage savings.
+Imports `tx-home-energy-upgrades` (#3) for percentage savings.
 
 **Decisions:**
 

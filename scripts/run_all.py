@@ -22,11 +22,11 @@ import yaml  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-os.environ.setdefault("TX_MEASURE_SAVINGS_CACHE", str(ROOT / "data" / "raw" / "external" / "resstock"))
+os.environ.setdefault("TX_HOME_ENERGY_UPGRADES_CACHE", str(ROOT / "data" / "raw" / "external" / "resstock"))
 
 from tx_energy_burden_screen import screen, sources  # noqa: E402
-from tx_measure_savings import sources as rs  # noqa: E402
-from tx_measure_savings.measures import upgrade_id  # noqa: E402
+from tx_home_energy_upgrades import sources as rs  # noqa: E402
+from tx_home_energy_upgrades.measures import upgrade_id  # noqa: E402
 
 TABLES = ROOT / "results" / "tables"
 FIGS = ROOT / "results" / "figures"

@@ -73,7 +73,7 @@ def group_savings(base: pd.DataFrame, upg: pd.DataFrame, min_samples: int = 30) 
     heating fuel ("Natural Gas", "Electricity" and "all") among dwellings the
     upgrade applies to, falling back to the county's climate zone when the
     county has fewer than min_samples such dwellings. Vectorised equivalent of
-    tx_measure_savings.engine.annual_savings over a whole state."""
+    tx_home_energy_upgrades.engine.annual_savings over a whole state."""
     E = "out.electricity.total.energy_consumption..kwh"
     G = "out.natural_gas.total.energy_consumption..kwh"
     rtypes = {"Single-Family Detached": "single_family_detached", "Single-Family Attached": "single_family_attached",
@@ -125,7 +125,7 @@ def tract_payoff(mix: pd.DataFrame, per_dwelling: pd.DataFrame, measure: str) ->
     so the dollars are scaled to what these households actually spend.
 
     per_dwelling: rows of (county_fips, housing_type, heating_fuel, measure,
-    elec_pct_saving, gas_pct_saving) from tx-measure-savings."""
+    elec_pct_saving, gas_pct_saving) from tx-home-energy-upgrades."""
     pdw = per_dwelling[per_dwelling.measure == measure]
     m = mix.assign(county_fips=mix.FIP.str[2:5]).merge(
         pdw[["county_fips", "housing_type", "heating_fuel", "elec_pct_saving", "gas_pct_saving"]],
