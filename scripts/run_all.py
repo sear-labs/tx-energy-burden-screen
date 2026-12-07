@@ -70,6 +70,7 @@ def summarize(t: pd.DataFrame, props: pd.DataFrame, cfg: dict, label: str) -> di
     return {
         "area": label, "counties": int(t.county.nunique()), "tracts": int(len(t)),
         "households": round(float(t.households.sum())), "low_income_households": round(float(li)),
+        "burden_all_households": round(float(t.energy_cost_total.sum() / t.income_total.sum()), 4),
         "low_income_high_burden_households": round(float(hb)),
         "burden_low_income": round(float((t.burden_low_income * t.low_income_households).sum() / li), 4),
         "lihtc_properties": int(len(props)), "lihtc_low_income_units": int(props.LI_UNITS.sum()),

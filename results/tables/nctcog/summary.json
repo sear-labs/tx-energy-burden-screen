@@ -4,6 +4,7 @@
   "tracts": 1750,
   "households": 2832140,
   "low_income_households": 1073392,
+  "burden_all_households": 0.0218,
   "low_income_high_burden_households": 472552,
   "burden_low_income": 0.0585,
   "lihtc_properties": 605,

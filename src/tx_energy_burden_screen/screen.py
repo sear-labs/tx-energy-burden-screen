@@ -39,6 +39,8 @@ def tract_table(d: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     mf5 = {"5-9 UNIT", "10-19 UNIT", "20-49 UNIT", "50+ UNIT"}
     t = pd.DataFrame({
         "households": g.UNITS.sum(),
+        "income_total": g.income.sum(),
+        "energy_cost_total": g.cost.sum(),
         "low_income_households": gl.UNITS.sum(),
         "burden_all": g.cost.sum() / g.income.sum(),
         "burden_low_income": gl.cost.sum() / gl.income.sum(),
