@@ -8,6 +8,10 @@ https://github.com/sear-labs/code-standard    canonical - same from any machine
 **Archetype A** (batch pipeline). Tool #5 of the North Texas screening tools
 (Jones, 2026-12-07): neighbourhood and multifamily targeting for TEPRI's Texas
 Energy Innovation Fund (Dallas, Tarrant, Johnson; rolling to 2027-03-19).
+**Statewide (all 254 counties, tract level) with an NCTCOG 16-county section**
+(Jones, 2026-12-07); the appraisal-parcel apartment layer goes county by
+county, NCTCOG first. Demo on erickjonesphd.com planned for 2026-12-10 with
+the Website erickjonesphd.com chat.
 Imports `tx-measure-savings` (#3) for percentage savings.
 
 **Decisions:**

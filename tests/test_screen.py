@@ -51,3 +51,26 @@ def test_payoff_scales_own_spending_by_resstock_percentages():
     # tract A: (15000 * 0.2 + 5000 * 0.4) / 10 households = 500 $/yr
     assert p.loc["48113000100", "payoff_weatherization_per_low_income_household"] == pytest.approx(500)
     assert p.loc["48439000200", "payoff_weatherization_total"] == pytest.approx(24000 * 0.05)
+
+
+def _resstock(post=1.0):
+    E, G = "out.electricity.total.energy_consumption..kwh", "out.natural_gas.total.energy_consumption..kwh"
+    rows = []
+    for i in range(40):
+        big = i < 35                       # 35 dwellings in Dallas (113), 5 in Johnson (251)
+        rows.append({"bldg_id": i, "weight": 10.0, "applicability": True,
+                     "in.county": "G4801130" if big else "G4802510",
+                     "in.geometry_building_type_recs": "Single-Family Detached",
+                     "in.heating_fuel": "Natural Gas", "in.ashrae_iecc_climate_zone_2004": "3A",
+                     E: 10000.0 * post, G: 5000.0 * post})
+    return pd.DataFrame(rows)
+
+
+def test_group_savings_county_code_and_fallback():
+    g = screen.group_savings(_resstock(), _resstock(post=0.8), min_samples=30)
+    sfd = g[(g.housing_type == "single_family_detached") & (g.heating_fuel == "Natural Gas")].set_index("county_fips")
+    assert set(sfd.index) == {"113", "251"}                       # GISJOIN G4801130 -> county 113
+    assert sfd.loc["113", "sample_scope"] == "county" and sfd.loc["113", "n_samples"] == 35
+    assert sfd.loc["251", "sample_scope"] == "climate zone 3A"    # 5 < 30 -> zone
+    assert sfd.loc["113", "elec_pct_saving"] == pytest.approx(0.2)
+    assert sfd.loc["113", "gas_pct_saving"] == pytest.approx(0.2)

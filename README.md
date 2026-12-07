@@ -1,20 +1,20 @@
 # tx-energy-burden-screen
 
-Where in Dallas, Tarrant and Johnson counties home energy upgrades would help low-income households most. For every census tract and tax-credit apartment property, it reports energy burden and the dollar payoff of weatherization or a heat pump. Built for TEPRI's Texas Energy Innovation Fund (multifamily a priority; Dallas, Tarrant and Johnson eligible) and similar programs.
+Where in Texas home energy upgrades would help low-income households most. For every census tract in all 254 counties, and every tax-credit apartment property, it reports energy burden and the dollar payoff of weatherization or a heat pump. A section covers the 16 NCTCOG counties. Built for TEPRI's Texas Energy Innovation Fund (multifamily a priority; Dallas, Tarrant and Johnson eligible) and similar programs.
 
-Tool #5 of the North Texas screening tools. Status: **0.1.0, first version.**
+Tool #5 of the North Texas screening tools. Status: **0.2.0, statewide with an NCTCOG section.**
 
 ## Run
 
     pip install -e ".[pipeline,dev]"    # the pipeline extra installs the private sear-labs/tx-measure-savings
     python scripts/run_all.py
 
-Counties, thresholds and measures are in `config.yaml`.
+Regions, thresholds and measures are in `config.yaml`. `python scripts/export_web.py` writes `results/web/tracts_texas.geojson` (simplified, plain-language fields) for a web map.
 
 ## What it reports
 
 `results/tables/` (committed deliberately, standard Part 1 rule 5):
-- **`tracts.csv`:** one row per tract (1,129), sorted by the number of low-income households above 6% energy burden. Columns:
+- **`tracts.csv`:** one row per Texas tract (6,832), sorted by the number of low-income households above 6% energy burden. Columns:
   - households and low-income households (at or below 80% of Area Median Income);
   - energy burden for all and for low-income households;
   - low-income households above 6%;
@@ -22,11 +22,12 @@ Counties, thresholds and measures are in `config.yaml`.
   - renter, 5+-unit apartment, pre-1980 and electric-heat shares;
   - payoff per low-income household and in total, for each measure;
   - tax-credit properties and units in the tract.
-- **`lihtc_properties.csv`:** each HUD tax-credit property in the three counties (444) with units, low-income units, year placed in service, targeting fields, its tract, and the tract's burden and payoff. Contact names and phone numbers are never read.
+- **`lihtc_properties.csv`:** each HUD tax-credit property in Texas (2,824) with units, low-income units, year placed in service, targeting fields, its tract, and the tract's burden and payoff. Contact names and phone numbers are never read.
 - **`per_dwelling_savings.csv`:** ResStock percentage savings by county, housing type, heating fuel and measure, from `tx-measure-savings`.
-- **`summary.json`:** headline numbers.
+- **`summary.json`:** headline numbers for Texas and each region.
+- **`nctcog/`:** the same tables for the 16 NCTCOG counties (Collin, Dallas, Denton, Ellis, Erath, Hood, Hunt, Johnson, Kaufman, Navarro, Palo Pinto, Parker, Rockwall, Somervell, Tarrant, Wise).
 
-`results/figures/tract_maps.png`: low-income energy burden, low-income households above 6% (with tax-credit properties as dots), and weatherization payoff.
+`results/figures/tract_maps_texas.png` and `tract_maps_nctcog.png`: low-income energy burden, low-income households above 6% (with tax-credit properties as dots), and weatherization payoff.
 
 ## Method
 
@@ -38,10 +39,18 @@ Counties, thresholds and measures are in `config.yaml`.
 
 ## First results (central case)
 
-- **Low-income households:** 752,000 of 1.78 million households (42%). Their average energy burden is 5.7%, against 2.3% for all households.
-- **Above 6% burden:** about 326,000 low-income households: 185,000 in Dallas County, 130,000 in Tarrant, 12,000 in Johnson.
-- **Payoff per low-income household:** weatherization about $320 a year on average, a heat pump about $294.
-- **Tax-credit properties:** 444, with 57,000 low-income units.
+| | Texas | NCTCOG (16 counties) |
+|---|---:|---:|
+| Households | 10.5 million | 2.83 million |
+| Low-income households (≤ 80% AMI) | 4.17 million | 1.07 million |
+| Their average energy burden | 6.3% | 5.9% |
+| Low-income households above 6% burden | about 2.0 million | about 473,000 |
+| Weatherization payoff per low-income household | about $273/yr | about $318/yr |
+| Heat pump payoff per low-income household | about $259/yr | about $306/yr |
+| Tax-credit properties (low-income units) | 2,824 (254,000) | 605 (71,000) |
+
+- **Counties with the most burdened low-income households:** Harris (302,000), Dallas (185,000), Tarrant (130,000), Bexar (125,000) and Hidalgo (83,000).
+- **Where burden is highest:** rural West and East Texas and the Panhandle. The burdened households, though, are concentrated in the metros.
 
 ## Limits
 

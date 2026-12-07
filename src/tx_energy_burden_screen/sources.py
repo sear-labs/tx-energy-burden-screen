@@ -31,17 +31,15 @@ def _download(url: str, dest: Path) -> Path:
 
 
 def lead_tracts(cfg: dict) -> pd.DataFrame:
-    """LEAD 2022 AMI-bin rows for the configured counties' tracts."""
-    fips = [f"48{c}" for c in cfg["counties"].values()]
-    tag = "_".join(sorted(cfg["counties"].values()))
-    out = CACHE / f"lead2022_ami_tracts_{tag}.parquet"
+    """LEAD 2022 AMI-bin rows for every tract in the state."""
+    out = CACHE / f"lead2022_ami_tracts_{cfg['state_fips']}.parquet"
     if out.exists():
         return pd.read_parquet(out)
     z = zipfile.ZipFile(_download(cfg["lead"]["url"], CACHE / Path(cfg["lead"]["url"]).name))
-    parts = []
-    for ch in pd.read_csv(z.open(cfg["lead"]["member"]), usecols=LEAD_COLS, dtype={"FIP": str}, chunksize=500_000):
-        parts.append(ch[ch.FIP.str[:5].isin(fips)])
+    parts = [ch for ch in pd.read_csv(z.open(cfg["lead"]["member"]), usecols=LEAD_COLS, dtype={"FIP": str},
+                                      chunksize=500_000)]
     d = pd.concat(parts, ignore_index=True)
+    d = d[d.FIP.str[:2] == cfg["state_fips"]]
     d.to_parquet(out, index=False)
     return d
 
@@ -70,7 +68,8 @@ def lihtc_properties(cfg: dict) -> pd.DataFrame:
 
 
 def tract_shapes(cfg: dict) -> gpd.GeoDataFrame:
-    """2020-geography census tracts for the configured counties."""
+    """2020-geography census tracts for the state, with county names."""
     path = _download(cfg["tracts"]["url"], CACHE / Path(cfg["tracts"]["url"]).name)
     g = gpd.read_file(f"zip://{path}")
-    return g[g.COUNTYFP.isin(cfg["counties"].values())][["GEOID", "COUNTYFP", "geometry"]].reset_index(drop=True)
+    g["county"] = g.NAMELSADCO.str.replace(" County", "", regex=False)
+    return g[["GEOID", "COUNTYFP", "county", "geometry"]].reset_index(drop=True)

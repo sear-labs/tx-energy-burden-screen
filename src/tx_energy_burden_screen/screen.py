@@ -68,6 +68,55 @@ def low_income_mix(d: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         ["UNITS", "ELEP*UNITS", "GASP*UNITS"]].sum()
 
 
+def group_savings(base: pd.DataFrame, upg: pd.DataFrame, min_samples: int = 30) -> pd.DataFrame:
+    """Weighted mean baseline and post energy per county x housing type x
+    heating fuel ("Natural Gas", "Electricity" and "all") among dwellings the
+    upgrade applies to, falling back to the county's climate zone when the
+    county has fewer than min_samples such dwellings. Vectorised equivalent of
+    tx_measure_savings.engine.annual_savings over a whole state."""
+    E = "out.electricity.total.energy_consumption..kwh"
+    G = "out.natural_gas.total.energy_consumption..kwh"
+    rtypes = {"Single-Family Detached": "single_family_detached", "Single-Family Attached": "single_family_attached",
+              "Multi-Family with 2 - 4 Units": "multifamily_2_4", "Multi-Family with 5+ Units": "multifamily_5plus",
+              "Mobile Home": "mobile_home"}
+    m = base.merge(upg[["bldg_id", "applicability", E, G]], on="bldg_id", suffixes=("", "_post"))
+    m = m[m["applicability_post"]].copy()
+    m["housing_type"] = m["in.geometry_building_type_recs"].map(rtypes)
+    m["county_fips"] = m["in.county"].str[4:7]
+    m["zone"] = m["in.ashrae_iecc_climate_zone_2004"]
+    fuel = m["in.heating_fuel"].where(m["in.heating_fuel"].isin(["Natural Gas", "Electricity"]))
+    m = pd.concat([m.assign(heating_fuel=fuel).dropna(subset=["heating_fuel"]), m.assign(heating_fuel="all")])
+    for c in [E, G, f"{E}_post", f"{G}_post"]:
+        m[f"w_{c}"] = m[c] * m["weight"]
+
+    def agg(keys):
+        g = m.groupby(keys)
+        out = pd.DataFrame({"n": g.size(), "w": g.weight.sum()})
+        for c in [E, G, f"{E}_post", f"{G}_post"]:
+            out[c] = g[f"w_{c}"].sum() / out.w
+        return out.reset_index()
+
+    county = agg(["county_fips", "housing_type", "heating_fuel"])
+    zone = agg(["zone", "housing_type", "heating_fuel"])
+    zone_of = base.groupby(base["in.county"].str[4:7])["in.ashrae_iecc_climate_zone_2004"].agg(
+        lambda s: s.mode().iloc[0])
+    grid = pd.MultiIndex.from_product([zone_of.index, list(rtypes.values()), ["Natural Gas", "Electricity", "all"]],
+                                      names=["county_fips", "housing_type", "heating_fuel"]).to_frame(index=False)
+    grid["zone"] = grid.county_fips.map(zone_of)
+    t = grid.merge(county, on=["county_fips", "housing_type", "heating_fuel"], how="left")
+    z = grid.merge(zone, on=["zone", "housing_type", "heating_fuel"], how="left")
+    use_zone = t.n.fillna(0) < min_samples
+    cols = ["n", E, G, f"{E}_post", f"{G}_post"]
+    t.loc[use_zone, cols] = z.loc[use_zone, cols].values
+    t["sample_scope"] = "county"
+    t.loc[use_zone, "sample_scope"] = "climate zone " + t.loc[use_zone, "zone"].astype(str)
+    t = t.dropna(subset=[E])
+    t["elec_pct_saving"] = 1 - t[f"{E}_post"] / t[E]
+    t["gas_pct_saving"] = (1 - t[f"{G}_post"] / t[G]).where(t[G] > 0, 0.0)
+    return t.rename(columns={E: "elec_kwh_baseline", f"{E}_post": "elec_kwh_post", G: "gas_kwh_baseline",
+                             f"{G}_post": "gas_kwh_post", "n": "n_samples"})
+
+
 def tract_payoff(mix: pd.DataFrame, per_dwelling: pd.DataFrame, measure: str) -> pd.DataFrame:
     """Annual $ saved per low-income household, and in total, per tract.
 

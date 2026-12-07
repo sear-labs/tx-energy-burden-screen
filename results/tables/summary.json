@@ -1,36 +1,56 @@
 {
-  "counties": [
-    "Dallas",
-    "Tarrant",
-    "Johnson"
-  ],
-  "tracts": 1129,
-  "households": 1776450,
-  "low_income_households": 751882,
-  "low_income_high_burden_households": 326323,
-  "burden_all": 0.0226,
-  "burden_low_income": 0.0568,
-  "lihtc_properties": 444,
-  "lihtc_low_income_units": 57021,
-  "payoff_per_low_income_household": {
-    "weatherization": 319.8,
-    "heat_pump": 294.1
+  "texas": {
+    "area": "Texas",
+    "counties": 254,
+    "tracts": 6832,
+    "households": 10490608,
+    "low_income_households": 4168810,
+    "low_income_high_burden_households": 2019003,
+    "burden_low_income": 0.0633,
+    "lihtc_properties": 2824,
+    "lihtc_low_income_units": 254089,
+    "payoff_per_low_income_household": {
+      "weatherization": 273.4,
+      "heat_pump": 259.4
+    },
+    "top_counties_by_burdened_low_income_households": {
+      "Harris": 302069,
+      "Dallas": 184733,
+      "Tarrant": 129642,
+      "Bexar": 125391,
+      "Hidalgo": 82846,
+      "El Paso": 59149,
+      "Travis": 51539,
+      "Cameron": 43751,
+      "Collin": 42912,
+      "Denton": 35685
+    }
   },
-  "by_county": {
-    "Dallas": {
-      "low_income_households": 440067,
-      "low_income_high_burden_households": 184733,
-      "lihtc_properties": 237
+  "nctcog": {
+    "area": "NCTCOG (16 counties)",
+    "counties": 16,
+    "tracts": 1750,
+    "households": 2832140,
+    "low_income_households": 1073392,
+    "low_income_high_burden_households": 472552,
+    "burden_low_income": 0.0585,
+    "lihtc_properties": 605,
+    "lihtc_low_income_units": 71461,
+    "payoff_per_low_income_household": {
+      "weatherization": 317.9,
+      "heat_pump": 305.9
     },
-    "Johnson": {
-      "low_income_households": 24537,
-      "low_income_high_burden_households": 11948,
-      "lihtc_properties": 20
-    },
-    "Tarrant": {
-      "low_income_households": 287278,
-      "low_income_high_burden_households": 129642,
-      "lihtc_properties": 187
+    "top_counties_by_burdened_low_income_households": {
+      "Dallas": 184733,
+      "Tarrant": 129642,
+      "Collin": 42912,
+      "Denton": 35685,
+      "Johnson": 11948,
+      "Ellis": 11611,
+      "Hunt": 9489,
+      "Kaufman": 9391,
+      "Parker": 8849,
+      "Navarro": 5970
     }
   },
   "sources": {

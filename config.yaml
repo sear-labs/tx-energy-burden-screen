@@ -1,10 +1,13 @@
 # tx-energy-burden-screen: every setting the pipeline reads. A scenario change
 # is an edit here, never in code.
 
-counties:            # name: 3-digit county FIPS (Texas, 48)
-  Dallas: "113"
-  Tarrant: "439"
-  Johnson: "251"
+# Statewide: every Texas county (254), at census-tract level (Jones,
+# 2026-12-07). Regions are filtered views with their own tables and maps.
+state_fips: "48"
+regions:
+  # North Central Texas Council of Governments, 16 counties
+  nctcog: [Collin, Dallas, Denton, Ellis, Erath, Hood, Hunt, Johnson, Kaufman, Navarro, Palo Pinto, Parker,
+           Rockwall, Somervell, Tarrant, Wise]
 
 lead:
   # DOE Low-Income Energy Affordability Data (LEAD) Tool, 2022 update.
