@@ -73,3 +73,42 @@ def tract_shapes(cfg: dict) -> gpd.GeoDataFrame:
     g = gpd.read_file(f"zip://{path}")
     g["county"] = g.NAMELSADCO.str.replace(" County", "", regex=False)
     return g[["GEOID", "COUNTYFP", "county", "geometry"]].reset_index(drop=True)
+
+
+def census_zip(url: str) -> Path:
+    return _download(url, CACHE / "census" / Path(url).name)
+
+
+def blocks(cfg: dict) -> gpd.GeoDataFrame:
+    """2020 census blocks (GEOID20, HOUSING20) in the configured counties, as points."""
+    out = CACHE / "census" / "blocks_dfw.parquet"
+    if out.exists():
+        return gpd.read_parquet(out)
+    path = census_zip(cfg["blocks"]["url"])
+    b = gpd.read_file(f"zip://{path}", columns=["GEOID20", "COUNTYFP20", "HOUSING20", "INTPTLAT20", "INTPTLON20"],
+                      ignore_geometry=True)
+    b = b[b.COUNTYFP20.isin(cfg["blocks"]["counties"]) & (b.HOUSING20 > 0)]
+    g = gpd.GeoDataFrame(b[["GEOID20", "HOUSING20"]], crs=4326,
+                         geometry=gpd.points_from_xy(b.INTPTLON20.astype(float), b.INTPTLAT20.astype(float)))
+    g["tract"] = g.GEOID20.str[:11]
+    g.to_parquet(out)
+    return g
+
+
+def neighborhoods(cfg: dict) -> gpd.GeoDataFrame:
+    """Public neighbourhood-association boundaries, name and type columns only."""
+    parts = []
+    for city, s in cfg["neighborhoods"].items():
+        out = CACHE / "neighborhoods" / f"{city}.geojson"
+        if not out.exists():
+            r = requests.get(s["url"] + "/query", params={"where": "1=1", "outFields": f"{s['name']},{s['type']}",
+                                                          "outSR": 4326, "f": "geojson"}, timeout=180)
+            r.raise_for_status()
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(r.text, encoding="utf-8")
+        g = gpd.read_file(out)
+        g = g.rename(columns={s["name"]: "name", s["type"]: "type"})[["name", "type", "geometry"]]
+        parts.append(g.assign(city=city.replace("_", " ").title(), credit=s["credit"]))
+    g = pd.concat(parts, ignore_index=True)
+    g["name"] = g["name"].astype(str).str.strip()     # as the city spells it (acronyms intact)
+    return gpd.GeoDataFrame(g, crs=4326)

@@ -42,6 +42,8 @@ def tract_table(d: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         "income_total": g.income.sum(),
         "energy_cost_total": g.cost.sum(),
         "low_income_households": gl.UNITS.sum(),
+        "low_income_income_total": gl.income.sum(),
+        "low_income_energy_cost_total": gl.cost.sum(),
         "burden_all": g.cost.sum() / g.income.sum(),
         "burden_low_income": gl.cost.sum() / gl.income.sum(),
         "low_income_high_burden_households": li[li.cell_burden >= hb].groupby("FIP").UNITS.sum(),
@@ -51,7 +53,7 @@ def tract_table(d: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         "built_before_1980_share": d[d.built.isin(["BEFORE 1940", "1940-59", "1960-79"])].groupby("FIP").UNITS.sum()
         / g.UNITS.sum(),
         "electric_heat_share": d[d.fuel == "ELECTRICITY"].groupby("FIP").UNITS.sum() / g.UNITS.sum(),
-    }).fillna({"low_income_households": 0.0, "low_income_high_burden_households": 0.0,
+    }).fillna({"low_income_households": 0.0, "low_income_income_total": 0.0, "low_income_energy_cost_total": 0.0, "low_income_high_burden_households": 0.0,
                "renter_share": 0.0, "multifamily_5plus_share": 0.0, "built_before_1980_share": 0.0,
                "electric_heat_share": 0.0})
     t.index.name = "tract"

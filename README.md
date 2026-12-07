@@ -29,6 +29,14 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 
 `results/figures/tract_maps_texas.png` and `tract_maps_nctcog.png`: low-income energy burden, low-income households above 6% (with tax-credit properties as dots), and weatherization payoff.
 
+`python scripts/export_web_layers.py` writes the demo's extra layers:
+- **`results/web/lihtc_texas.json`:** each tax-credit property as a point, with its units and its tract's figures.
+- **`results/web/search_texas.json`:** 1,862 Texas cities and towns and 2,015 ZIP codes, for search.
+- **`results/web/neighborhoods_dfw.geojson`** and **`results/tables/neighborhoods_dfw.csv`:** 696 neighbourhood-association areas: Fort Worth 315, Dallas 301, Arlington 80.
+  - **Apportioning:** tract values are split by 2020 census blocks, weighted by housing units. Burden is summed spending over summed income.
+  - **Single-tract areas:** where 95% of an area's homes are in one tract (486 of 696), `single_tract` names that tract, and its numbers are that tract's. Associations can overlap; each is computed on its own.
+  - **Boundaries:** City of Fort Worth (CC BY 4.0), City of Dallas, City of Arlington. Only the name and type columns are read.
+
 ## Method
 
 - **Burden:** DOE LEAD 2022 (Ma 2024, doi:10.25984/2504170). LEAD gives each tract's households in cells of income band × tenure × building age × building type × heating fuel, with summed income and energy spending. A tract's burden is summed energy spending over summed income. "Above 6%" counts low-income cells whose average burden is at or above 6%. LEAD reports cell averages, so this count is approximate.

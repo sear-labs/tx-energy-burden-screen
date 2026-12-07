@@ -27,9 +27,9 @@ Imports `tx-home-energy-upgrades` (#3) for percentage savings.
 - The public demo (erickjonesphd.com, planned with that chat) shows tract
   aggregates only.
 
-**Planned upgrades (Jones, 2026-12-07; start the week of 2026-12-14, after the
-Dec 10 mixer; do not change the live demo before then; publishing needs
-Jones's "push and merge" in the website chat):**
+**Upgrades (Jones, 2026-12-07: no freeze; "update with the new stuff as it
+comes in". Send each data change to the website chat with the commit hash and
+headline numbers; publishing needs Jones's "push and merge" there):**
 
 - Tax-credit properties as points with their own numbers; city and ZIP search.
 - Neighbourhood selections for Fort Worth (CFW Neighborhood Organizations,

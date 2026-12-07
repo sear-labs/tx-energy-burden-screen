@@ -74,3 +74,25 @@ def test_group_savings_county_code_and_fallback():
     assert sfd.loc["251", "sample_scope"] == "climate zone 3A"    # 5 < 30 -> zone
     assert sfd.loc["113", "elec_pct_saving"] == pytest.approx(0.2)
     assert sfd.loc["113", "gas_pct_saving"] == pytest.approx(0.2)
+
+
+def test_apportion_splits_by_housing_units_and_flags_single_tract():
+    import geopandas as gpd
+    from shapely.geometry import Point, box
+
+    from tx_energy_burden_screen import areas
+
+    # tract A has 3 blocks (1, 1, 2 units); tract B has 1 block
+    pts = [(0.5, 0.5, "A", 1), (1.5, 0.5, "A", 1), (2.5, 0.5, "A", 2), (5.5, 0.5, "B", 4)]
+    b = gpd.GeoDataFrame({"tract": [p[2] for p in pts], "HOUSING20": [p[3] for p in pts]},
+                         geometry=[Point(p[0], p[1]) for p in pts], crs=3083)
+    t = pd.DataFrame({"tract": ["A", "B"], **{c: [100.0, 40.0] for c in areas.ADDITIVE}})
+    t["low_income_income_total"] = [1000.0, 400.0]
+    t["low_income_energy_cost_total"] = [80.0, 20.0]
+    a = gpd.GeoDataFrame({"area_id": ["west", "both"]}, geometry=[box(0, 0, 2, 1), box(0, 0, 6, 1)], crs=3083)
+    r = areas.apportion(a, b, t).set_index("area_id")
+    assert r.loc["west", "households"] == pytest.approx(50.0)          # 2 of tract A's 4 units
+    assert r.loc["west", "single_tract"] == "A"
+    assert r.loc["both", "households"] == pytest.approx(140.0)
+    assert pd.isna(r.loc["both", "single_tract"])
+    assert r.loc["both", "burden_low_income"] == pytest.approx(100.0 / 1400.0)

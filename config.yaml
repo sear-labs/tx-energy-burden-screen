@@ -53,3 +53,32 @@ lihtc:
 tracts:
   # Census cartographic boundary file, 2022 tracts (2020 geography)
   url: "https://www2.census.gov/geo/tiger/GENZ2022/shp/cb_2022_48_tract_500k.zip"
+
+# --- web demo layers -----------------------------------------------------------
+search:
+  # Census cartographic boundaries: places (cities, towns) and ZIP Code Tabulation Areas
+  places: "https://www2.census.gov/geo/tiger/GENZ2022/shp/cb_2022_48_place_500k.zip"
+  zctas: "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip"
+blocks:
+  # 2020 census blocks with housing units (HOUSING20), for apportioning tracts
+  url: "https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_48_tabblock20.zip"
+  counties: ["085", "113", "121", "139", "251", "257", "367", "397", "439", "497"]   # DFW core around the 3 cities
+  single_tract_share: 0.95     # an area with this share of its housing units in one tract shows that tract's numbers
+neighborhoods:
+  # Public association boundaries; used with credit to each city (Jones, 2026-12-07).
+  # Only the name and type columns are read (Arlington's layer also carries contact fields).
+  fort_worth:
+    url: "https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/OpenData_Boundaries/MapServer/6"
+    name: NAME
+    type: TYPE
+    credit: "City of Fort Worth, Neighborhood Organizations (CC BY 4.0)"
+  dallas:
+    url: "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/HOA_NA_Layers_HOA_NA_Public/FeatureServer/0"
+    name: ASSO_NAME
+    type: Assoc_Type
+    credit: "City of Dallas, Neighborhood and Homeowner Associations"
+  arlington:
+    url: "https://services.arcgis.com/jXi5GuMZwfCYtZP9/arcgis/rest/services/Neighborhoods/FeatureServer/0"
+    name: Neighborhood
+    type: Org_Type
+    credit: "City of Arlington, Neighborhoods"
