@@ -27,5 +27,23 @@ Imports `tx-home-energy-upgrades` (#3) for percentage savings.
 - The public demo (erickjonesphd.com, planned with that chat) shows tract
   aggregates only.
 
+**Planned upgrades (Jones, 2026-12-07; start the week of 2026-12-14, after the
+Dec 10 mixer; do not change the live demo before then; publishing needs
+Jones's "push and merge" in the website chat):**
+
+- Tax-credit properties as points with their own numbers; city and ZIP search.
+- Neighbourhood selections for Fort Worth (CFW Neighborhood Organizations,
+  CC BY 4.0), Dallas (Neighborhood Associations and HOA_NA_Public; no licence
+  stated) and Arlington (Neighborhoods). Jones: "use them with credit", no need
+  to ask the cities; credit each city on the demo and in the sources. Arlington's
+  layer has contact fields: read only the name and type columns. Overlapping
+  boundaries stay separate selections. Apportion tract values by 2020 blocks
+  (occupied housing units, PL 94-171); burden = summed spending / summed
+  income; a neighbourhood inside one tract is labelled as that tract's numbers.
+- Home energy burden stays the headline ("agree, keep home burden as the
+  headline"). Transportation is a separate layer plus a labelled "home +
+  transportation" view (check HUD/DOT LAI or CNT H+T licence and vintage).
+  Cylinder propane goes in the #3 calculator as a user input, not here.
+
 **Four-axes answers (standard Part 2c):** actively developed, one writer
 for now, not in a syncing folder, published to `sear-labs` (private).
