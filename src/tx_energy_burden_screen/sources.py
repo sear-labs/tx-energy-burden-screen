@@ -21,7 +21,7 @@ def _download(url: str, dest: Path) -> Path:
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    with requests.get(url, stream=True, timeout=600, headers={"User-Agent": "Mozilla/5.0"}) as r:
+    with requests.get(url, stream=True, timeout=600) as r:
         r.raise_for_status()
         with open(tmp, "wb") as f:
             for chunk in r.iter_content(1 << 20):
@@ -112,3 +112,64 @@ def neighborhoods(cfg: dict) -> gpd.GeoDataFrame:
     g = pd.concat(parts, ignore_index=True)
     g["name"] = g["name"].astype(str).str.strip()     # as the city spells it (acronyms intact)
     return gpd.GeoDataFrame(g, crs=4326)
+
+
+def block_housing(cfg: dict) -> pd.DataFrame:
+    """2020 housing units for every block in the state (GEOID20, HOUSING20), no geometry."""
+    out = CACHE / "census" / f"block_housing_{cfg['state_fips']}.parquet"
+    if out.exists():
+        return pd.read_parquet(out)
+    b = gpd.read_file(f"zip://{census_zip(cfg['blocks']['url'])}", columns=["GEOID20", "HOUSING20"],
+                      ignore_geometry=True)
+    b = pd.DataFrame(b)
+    b.to_parquet(out, index=False)
+    return b
+
+
+def block_relationship(cfg: dict) -> pd.DataFrame:
+    """Census 2010-2020 tabulation block relationship file for the state: one row
+    per piece where a 2010 block and a 2020 block overlap, with land areas."""
+    out = CACHE / "census" / f"block_rel_2010_2020_{cfg['state_fips']}.parquet"
+    if out.exists():
+        return pd.read_parquet(out)
+    z = zipfile.ZipFile(census_zip(cfg["transport"]["crosswalk"]))
+    cols = ["STATE_2010", "COUNTY_2010", "TRACT_2010", "STATE_2020", "COUNTY_2020", "TRACT_2020", "BLK_2020",
+            "AREALAND_2020", "AREALAND_INT"]
+    d = pd.read_csv(z.open(z.namelist()[0]), sep="|", usecols=cols, dtype=str, encoding="utf-8-sig")
+    d = d[d.STATE_2020 == cfg["state_fips"]]
+    d["tract_2010"] = d.STATE_2010 + d.COUNTY_2010 + d.TRACT_2010
+    d["GEOID20"] = d.STATE_2020 + d.COUNTY_2020 + d.TRACT_2020 + d.BLK_2020
+    d["land_2020"] = d.AREALAND_2020.astype(float)
+    d["land_int"] = d.AREALAND_INT.astype(float)
+    d = d[["tract_2010", "GEOID20", "land_2020", "land_int"]]
+    d.to_parquet(out, index=False)
+    return d
+
+
+def lai_tracts(cfg: dict) -> pd.DataFrame:
+    """HUD/DOT Location Affordability Index v3 (2012-2016 ACS, 2010 tracts) for
+    the state: the configured tract fields and, for each configured household
+    profile, its transportation cost ($/yr) and share of income (%)."""
+    out = CACHE / f"lai_v3_tracts_{cfg['state_fips']}.parquet"
+    if out.exists():
+        return pd.read_parquet(out)
+    s = cfg["transport"]
+    fields = ["GEOID"] + s["fields"] + [f"{h}_{v}" for h in s["profiles"].values() for v in ("t_cost", "t")]
+    rows, offset = [], 0
+    while True:
+        r = requests.get(s["service"] + "/query", params={
+            "where": f"STATE='{cfg['state_fips']}'", "outFields": ",".join(fields), "returnGeometry": "false",
+            "f": "json", "resultOffset": offset, "resultRecordCount": 2000, "orderByFields": "OBJECTID"},
+            timeout=180)
+        r.raise_for_status()
+        js = r.json()
+        if "error" in js:
+            raise RuntimeError(js["error"])
+        feats = [f["attributes"] for f in js.get("features", [])]
+        rows += feats
+        if not feats or (not js.get("exceededTransferLimit") and len(feats) < 2000):
+            break
+        offset += len(feats)
+    d = pd.DataFrame(rows).drop_duplicates("GEOID")
+    d.to_parquet(out, index=False)
+    return d

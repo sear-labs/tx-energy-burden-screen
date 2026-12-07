@@ -42,7 +42,9 @@ headline numbers; publishing needs Jones's "push and merge" there):**
   income; a neighbourhood inside one tract is labelled as that tract's numbers.
 - Home energy burden stays the headline ("agree, keep home burden as the
   headline"). Transportation is a separate layer plus a labelled "home +
-  transportation" view (check HUD/DOT LAI or CNT H+T licence and vintage).
+  transportation" view. **Source: HUD/DOT LAI v3** (Jones, 2026-12-07), not
+  CNT H+T: H+T's licence bars redistribution. LAI v3 is 2012-2016 ACS on 2010
+  tracts, crosswalked to 2020 tracts by block housing units; label the vintage.
   Cylinder propane goes in the #3 calculator as a user input, not here.
 
 **Four-axes answers (standard Part 2c):** actively developed, one writer

@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 os.environ.setdefault("TX_HOME_ENERGY_UPGRADES_CACHE", str(ROOT / "data" / "raw" / "external" / "resstock"))
 
-from tx_energy_burden_screen import screen, sources  # noqa: E402
+from tx_energy_burden_screen import screen, sources, transport  # noqa: E402
 from tx_home_energy_upgrades import sources as rs  # noqa: E402
 from tx_home_energy_upgrades.measures import upgrade_id  # noqa: E402
 
@@ -74,6 +74,10 @@ def summarize(t: pd.DataFrame, props: pd.DataFrame, cfg: dict, label: str) -> di
         "low_income_high_burden_households": round(float(hb)),
         "burden_low_income": round(float((t.burden_low_income * t.low_income_households).sum() / li), 4),
         "lihtc_properties": int(len(props)), "lihtc_low_income_units": int(props.LI_UNITS.sum()),
+        "transport_share_moderate_income_family_hh_weighted": round(float(
+            (t.transport_share_moderate_income_family * t.households).sum()
+            / t.households[t.transport_share_moderate_income_family.notna()].sum()), 4),
+        "tracts_without_transport": int(t.transport_share_moderate_income_family.isna().sum()),
         "payoff_per_low_income_household": {
             m: round(float(t[f"payoff_{m}_total"].sum() / li), 1) for m in cfg["payoff"]["measures"]},
         "top_counties_by_burdened_low_income_households": {
@@ -112,6 +116,10 @@ def main() -> None:
                                         lihtc_low_income_units=("LI_UNITS", "sum"))
     t = t.merge(by_tract, on="tract", how="left").fillna({"lihtc_properties": 0, "lihtc_units": 0,
                                                          "lihtc_low_income_units": 0})
+    tc = cfg["transport"]
+    w = transport.tract_weights(sources.block_relationship(cfg), sources.block_housing(cfg))
+    t = t.merge(transport.transport_table(sources.lai_tracts(cfg), w, tc["profiles"]), on="tract", how="left")
+    t["home_plus_transport_low_income"] = t.burden_low_income + t[f"transport_share_{tc['combined_profile']}"]
     t = t.sort_values("low_income_high_burden_households", ascending=False)
     keep = [c for c in cfg["lihtc"]["fields"] if c not in ("LAT", "LON")] + ["LAT", "LON", "tract"]
     props = pts[keep].merge(t[["tract", "county", "burden_low_income", "low_income_high_burden_households",
@@ -131,7 +139,8 @@ def main() -> None:
         rpts = pts[pts.tract.isin(rt.tract)]
         summary[region] = write_area(rt, rp, rshapes, rpts, cfg, f"{region.upper()} ({len(counties)} counties)",
                                      TABLES / region, f"tract_maps_{region}.png")
-    summary["sources"] = {"lead": cfg["lead"]["url"], "lihtc": cfg["lihtc"]["service"], "savings": rs.DATASET}
+    summary["sources"] = {"lead": cfg["lead"]["url"], "lihtc": cfg["lihtc"]["service"], "savings": rs.DATASET,
+                          "transport": cfg["transport"]["service"] + " (LAI v3, 2012-2016 ACS)"}
     (TABLES / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 

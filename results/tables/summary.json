@@ -10,6 +10,8 @@
     "burden_low_income": 0.0633,
     "lihtc_properties": 2824,
     "lihtc_low_income_units": 254089,
+    "transport_share_moderate_income_family_hh_weighted": 0.2654,
+    "tracts_without_transport": 4,
     "payoff_per_low_income_household": {
       "weatherization": 273.4,
       "heat_pump": 259.4
@@ -38,6 +40,8 @@
     "burden_low_income": 0.0585,
     "lihtc_properties": 605,
     "lihtc_low_income_units": 71461,
+    "transport_share_moderate_income_family_hh_weighted": 0.2341,
+    "tracts_without_transport": 0,
     "payoff_per_low_income_household": {
       "weatherization": 317.9,
       "heat_pump": 305.9
@@ -58,6 +62,7 @@
   "sources": {
     "lead": "https://data.openei.org/files/6219/TX-2022-LEAD-data.zip",
     "lihtc": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0",
-    "savings": "resstock_2025_r1_amy2018"
+    "savings": "resstock_2025_r1_amy2018",
+    "transport": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Location_Affordability_Index_v3/FeatureServer/0 (LAI v3, 2012-2016 ACS)"
   }
 }

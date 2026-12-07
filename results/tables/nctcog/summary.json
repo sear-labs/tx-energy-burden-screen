@@ -9,6 +9,8 @@
   "burden_low_income": 0.0585,
   "lihtc_properties": 605,
   "lihtc_low_income_units": 71461,
+  "transport_share_moderate_income_family_hh_weighted": 0.2341,
+  "tracts_without_transport": 0,
   "payoff_per_low_income_household": {
     "weatherization": 317.9,
     "heat_pump": 305.9

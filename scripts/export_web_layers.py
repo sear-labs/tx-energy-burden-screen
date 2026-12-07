@@ -69,14 +69,16 @@ def neighborhoods(cfg: dict, t: pd.DataFrame) -> None:
     keep = ["area_id", "city", "name", "type", "credit", "housing_units_2020", "tracts", "single_tract",
             "households", "low_income_households", "burden_all", "burden_low_income",
             "low_income_high_burden_households", "payoff_weatherization_per_low_income_household",
-            "payoff_heat_pump_per_low_income_household"]
+            "payoff_heat_pump_per_low_income_household", "transport_share_moderate_income_family",
+            "transport_share_single_parent", "home_plus_transport_low_income"]
     tab = pd.DataFrame(n[keep])
     tab.round(4).to_csv(ROOT / "results" / "tables" / "neighborhoods_dfw.csv", index=False)
     g = n[keep + ["geometry"]].copy()
     g["geometry"] = g.geometry.simplify(0.0002, preserve_topology=True)
     for c in ["households", "low_income_households", "low_income_high_burden_households", "housing_units_2020"]:
         g[c] = g[c].round()
-    for c in ["burden_all", "burden_low_income"]:
+    for c in ["burden_all", "burden_low_income", "transport_share_moderate_income_family",
+              "transport_share_single_parent", "home_plus_transport_low_income"]:
         g[c] = g[c].round(3)
     for c in ["payoff_weatherization_per_low_income_household", "payoff_heat_pump_per_low_income_household"]:
         g[c] = g[c].round(-1)

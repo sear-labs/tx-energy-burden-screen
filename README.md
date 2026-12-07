@@ -21,7 +21,8 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - low-income energy cost per household;
   - renter, 5+-unit apartment, pre-1980 and electric-heat shares;
   - payoff per low-income household and in total, for each measure;
-  - tax-credit properties and units in the tract.
+  - tax-credit properties and units in the tract;
+  - transportation share of income and cost for two modelled households, and the "home + transportation" figure (see Method).
 - **`lihtc_properties.csv`:** each HUD tax-credit property in Texas (2,824) with units, low-income units, year placed in service, targeting fields, its tract, and the tract's burden and payoff. Contact names and phone numbers are never read.
 - **`per_dwelling_savings.csv`:** ResStock percentage savings by county, housing type, heating fuel and measure, from `tx-home-energy-upgrades`.
 - **`summary.json`:** headline numbers for Texas and each region.
@@ -36,6 +37,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - **Apportioning:** tract values are split by 2020 census blocks, weighted by housing units. Burden is summed spending over summed income.
   - **Single-tract areas:** where 95% of an area's homes are in one tract (486 of 696), `single_tract` names that tract, and its numbers are that tract's. Associations can overlap; each is computed on its own.
   - **Boundaries:** City of Fort Worth (CC BY 4.0), City of Dallas, City of Arlington. Only the name and type columns are read.
+  - **Transportation:** each area takes the housing-unit-weighted mean of its tracts' shares.
 
 ## Method
 
@@ -44,6 +46,11 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - Where a county has fewer than 30 matching ResStock dwellings, the climate zone is used, and `sample_scope` in `per_dwelling_savings.csv` says so.
   - Percentage savings applied to spending that includes fixed charges slightly overstate bill savings.
 - **Apartment properties:** HUD's Low-Income Housing Tax Credit database (HUD eGIS service), placed in 2020 census tracts by location.
+- **Transportation (a separate layer; home energy burden stays the headline):** HUD/DOT Location Affordability Index v3.
+  - **What it is:** a model of household transportation cost (owning cars, driving, transit) for fixed household profiles, so tracts differ only by place. Two profiles are used: a family at 80% of Area Median Income (3 people, 1 commuter; 80% is LEAD's low-income line) and a single parent at 50% (3 people, 1 commuter).
+  - **Vintage:** LAI v3's inputs are 2012-2016 ACS on 2010 tracts. They are carried to 2020 tracts through the Census 2010-2020 block relationship file, weighted by 2020 housing units. Every output names the vintage.
+  - **Why not CNT's H+T Index:** it is current (2022 ACS), but its licence forbids redistribution, so it cannot go on a public map.
+  - **"Home + transportation"** = low-income households' home energy burden (LEAD 2022) + the 80% AMI family's transportation share (LAI v3). The two parts describe different households and years; the figure is labelled that way wherever it appears.
 
 ## First results (central case)
 
@@ -56,9 +63,13 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 | Weatherization payoff per low-income household | about $273/yr | about $318/yr |
 | Heat pump payoff per low-income household | about $259/yr | about $306/yr |
 | Tax-credit properties (low-income units) | 2,824 (254,000) | 605 (71,000) |
+| Transportation share of income, family at 80% AMI (LAI v3, 2012-2016) | 26.5% | 23.4% |
+| Same, single parent at 50% AMI | 39.4% | 34.4% |
+| "Home + transportation", low-income households | 32.4% | 28.5% |
 
 - **Counties with the most burdened low-income households:** Harris (302,000), Dallas (185,000), Tarrant (130,000), Bexar (125,000) and Hidalgo (83,000).
 - **Where burden is highest:** rural West and East Texas and the Panhandle. The burdened households, though, are concentrated in the metros.
+- **Transportation** is about four times home energy as a share of income. In NCTCOG it is lowest in Dallas County (20.9% for the 80% AMI family) and highest in Navarro, Erath and Palo Pinto (about 36%). Four Texas tracts with almost no homes have no LAI value.
 
 ## Limits
 
@@ -68,4 +79,4 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 
 ## Licence
 
-MIT. Data: DOE LEAD (CC BY 4.0), HUD LIHTC (public), Census TIGER (public), NREL ResStock (via `tx-home-energy-upgrades`).
+MIT. Data: DOE LEAD (CC BY 4.0), HUD LIHTC and HUD/DOT Location Affordability Index v3 (public), Census TIGER and block relationship files (public), NREL ResStock (via `tx-home-energy-upgrades`).

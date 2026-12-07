@@ -82,3 +82,19 @@ neighborhoods:
     name: Neighborhood
     type: Org_Type
     credit: "City of Arlington, Neighborhoods"
+transport:
+  # HUD/DOT Location Affordability Index v3, HUD eGIS (public). Jones, 2026-12-07:
+  # chosen over CNT's H+T Index (current, but its licence bars redistribution).
+  # Inputs are 2012-2016 ACS on 2010 tracts; carried to 2020 tracts by 2020 block
+  # housing units (Census 2010-2020 block relationship file). Separate layer;
+  # home burden stays the headline.
+  service: "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Location_Affordability_Index_v3/FeatureServer/0"
+  crosswalk: "https://www2.census.gov/geo/docs/maps-data/data/rel2020/t10t20/TAB2010_TAB2020_ST48.zip"
+  fields: [autos_per_hh]
+  # LAI household profiles (fixed demographics, so tracts differ only by place)
+  profiles:
+    moderate_income_family: hh7     # 80% of area median income (LEAD's low-income line), 3 people, 1 commuter
+    single_parent: hh6              # 50% of area median income, 3 people, 1 commuter
+  # "home + transportation" view = low-income home energy burden (LEAD 2022)
+  # + this profile's transportation share of income (LAI v3). Labelled as such.
+  combined_profile: moderate_income_family
