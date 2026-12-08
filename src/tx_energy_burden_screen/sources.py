@@ -256,3 +256,71 @@ def blockgroup_shapes(cfg: dict) -> gpd.GeoDataFrame:
     g = g.rename(columns={"ALAND20": "land_m2"})[["block_group", "land_m2", "geometry"]]
     g.to_parquet(out)
     return g
+
+
+def _points_for(keys: pd.DataFrame, key: str, shp: Path, inner: str, field: str) -> gpd.GeoDataFrame:
+    """Representative points of the parcels whose `field` is in keys[key]
+    (one point per key; split polygons dissolved), in EPSG:4326."""
+    import pyogrio
+    g = pyogrio.read_dataframe(f"/vsizip/{shp.as_posix()}/{inner}", columns=[field])
+    g[field] = g[field].astype(str).str.strip()
+    g = g[g[field].isin(set(keys[key]))].dissolve(field).reset_index()
+    g["geometry"] = g.representative_point()
+    out = gpd.GeoDataFrame(keys.merge(g, left_on=key, right_on=field), geometry="geometry", crs=g.crs)
+    out.attrs["unmatched"] = int(len(keys) - len(out))
+    return out.to_crs(4326)
+
+
+DCAD_ACCOUNT_COLUMNS = ["ACCOUNT_NUM", "GIS_PARCEL_ID", "SPTD_CODE"]
+DCAD_COM_COLUMNS = ["ACCOUNT_NUM", "YEAR_BUILT", "GROSS_BLDG_AREA", "NUM_UNITS"]
+
+
+def dcad_apartments(spec: dict) -> gpd.GeoDataFrame:
+    """Dallas Central Appraisal District multifamily parcels: SPTD B11
+    (apartments, "complex") and B12 (duplex to fourplex, "small"). Units, year
+    built and building area of complexes from COM_DETAIL (summed over an
+    account's buildings; oldest year). Owner files (ACCOUNT_INFO, MULTI_OWNER,
+    APPLIED_STD_EXEMPT) are never opened."""
+    with zipfile.ZipFile(ROOT / spec["roll"]) as z:
+        with z.open("ACCOUNT_APPRL_YEAR.CSV") as fh:
+            a = pd.read_csv(fh, usecols=DCAD_ACCOUNT_COLUMNS, dtype=str)
+        with z.open("COM_DETAIL.CSV") as fh:
+            c = pd.read_csv(fh, usecols=DCAD_COM_COLUMNS, dtype={"ACCOUNT_NUM": str})
+    a = a.apply(lambda s: s.str.strip())
+    a = a[a.SPTD_CODE.isin(["B11", "B12"])].drop_duplicates("ACCOUNT_NUM")
+    c = c[c.ACCOUNT_NUM.str.strip().isin(set(a.ACCOUNT_NUM))].assign(ACCOUNT_NUM=lambda d: d.ACCOUNT_NUM.str.strip())
+    c["YEAR_BUILT"] = c.YEAR_BUILT.where(c.YEAR_BUILT > 1800)
+    c = c.groupby("ACCOUNT_NUM").agg(year_built=("YEAR_BUILT", "min"), building_sqft=("GROSS_BLDG_AREA", "sum"),
+                                     units=("NUM_UNITS", "sum")).reset_index()
+    a = a.merge(c, on="ACCOUNT_NUM", how="left")
+    p = a.groupby("GIS_PARCEL_ID").agg(kind=("SPTD_CODE", lambda s: "complex" if (s == "B11").any() else "small"),
+                                       year_built=("year_built", "min"), building_sqft=("building_sqft", "sum"),
+                                       units=("units", lambda u: u.sum(min_count=1)),
+                                       accounts=("ACCOUNT_NUM", "size")).reset_index()
+    return _points_for(p, "GIS_PARCEL_ID", ROOT / spec["parcels"], spec["parcels_member"], "Acct")
+
+
+JCAD_NAL_COLUMNS = ["ACCOUNT", "GEO ACCOUNT NUM", "BUILDING PTD", "BLDG HEAT AREA", "YEAR_BUILT"]
+
+
+def jcad_apartments(spec: dict) -> gpd.GeoDataFrame:
+    """Johnson Central Appraisal District multifamily parcels: building state
+    code B1 ("complex") and B2-B4 ("small"), from externalnal.tab read by named
+    columns (its owner, mailing and agent columns are never loaded). No unit
+    counts in this export."""
+    with zipfile.ZipFile(ROOT / spec["roll"]) as z:
+        with z.open("externalnal.tab") as fh:
+            n = pd.read_csv(fh, sep="\t", usecols=JCAD_NAL_COLUMNS, dtype=str, encoding="latin-1")
+    n = n.apply(lambda s: s.str.strip())
+    n = n[n["BUILDING PTD"].fillna("").str.match(r"B[1-4]")].drop_duplicates("ACCOUNT")
+    n["year_built"] = pd.to_numeric(n.YEAR_BUILT, errors="coerce").where(lambda y: y > 1800)
+    n["sqft"] = pd.to_numeric(n["BLDG HEAT AREA"], errors="coerce")
+    p = n.groupby("GEO ACCOUNT NUM").agg(
+        kind=("BUILDING PTD", lambda s: "complex" if s.str.startswith("B1").any() else "small"),
+        year_built=("year_built", "min"), building_sqft=("sqft", "sum"),
+        accounts=("ACCOUNT", "size")).reset_index()
+    return _points_for(p, "GEO ACCOUNT NUM", ROOT / spec["parcels"], spec["parcels_member"], "GIS")
+
+
+def apartments(spec: dict) -> gpd.GeoDataFrame:
+    return {"tad": tad_apartments, "dcad": dcad_apartments, "jcad": jcad_apartments}[spec["reader"]](spec)

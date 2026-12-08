@@ -42,11 +42,12 @@ def main() -> None:
     # appraisal-district apartments, by county where a source is configured
     parts, notes = [], {}
     for name, spec in cfg["apartment_parcels"].items():
-        a = sources.tad_apartments(spec)
+        a = sources.apartments(spec)
         j = gpd.sjoin(a, shapes[["block_group", "geometry"]].to_crs(4326), how="left", predicate="within")
         parts.append(blockgroups.apartments_by_blockgroup(a, j.block_group))
         notes[name] = {"county_fips": spec["county"], "credit": spec["credit"], "parcels": int(len(a)),
                        "complexes": int((a.kind == "complex").sum()),
+                       "complexes_with_units": int(a.get("units", pd.Series(dtype=float)).notna().sum()),
                        "outside_block_groups": int(j.block_group.isna().sum()),
                        "unmatched_to_polygon": a.attrs.get("unmatched")}
         print(name, notes[name])
@@ -89,8 +90,9 @@ def main() -> None:
                      for c in w.columns if c.endswith("_reliability")},
         "apartments": notes,
         "apartment_note": ("Appraisal-district apartment complexes (state use code BC) and duplex-to-fourplex "
-                           "properties (B), summed by block group; Tarrant County only so far. Unit counts are "
-                           "not in the TAD export: use apartment_5plus_share (ACS) for homes in larger buildings."),
+                           "properties, summed by block group, in Tarrant, Dallas and Johnson counties (TEIF's three). "
+                           "apartment_units is known only in Dallas (DCAD lists units); Tarrant and Johnson exports "
+                           "carry none, so use apartment_5plus_share (ACS) there."),
     }
     (ROOT / "results" / "web" / "blockgroups_dfw_meta.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps(meta, indent=2), out.stat().st_size // 1024, "KB")

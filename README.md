@@ -44,7 +44,15 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - **No block-group burden.** LEAD publishes energy burden by tract only, so each block group carries its tract's burden and payoff (`tract_*` fields), labelled as the tract's.
   - **Housing characteristics, ACS 2020-2024 5-year** (tables-based summary file, downloaded 2026-12-08): households, renter share, share of homes in buildings of 5+ units, built before 1980, heated with electricity, people below 200% of the poverty line, and median household income. Each has its 90% margin of error. Share MOEs use the Census Bureau's proportion formula.
   - **Withheld where the data do not support it:** a share whose margin of error exceeds 20 percentage points is left blank, and one above 10 points is marked "use with caution". Median income is blank when its coefficient of variation exceeds 30% (caution above 15%). Between 670 (5+ units) and 1,239 (poverty) of the 4,316 block groups are blank for each measure; `*_reliability` says why.
-  - **Apartment complexes from appraisal-district parcels, Tarrant County so far:** complexes (state use code BC; 2,118 parcels), how many were built before 1980, their building area and median year built, and duplex-to-fourplex properties (B), summed by block group. Source: Tarrant Appraisal District 2026 roll and parcels (retrieved 2026-09-26), read by named columns only. No property-level row is published. TAD's export does not carry unit counts; the ACS 5+-unit share stands in. Dallas and Johnson appraisal districts are next.
+  - **Apartment complexes from appraisal-district parcels, in TEIF's three counties:** complexes, how many were built before 1980, their building area and median year built, and duplex-to-fourplex properties, summed by block group. Read by named columns only (owner, mailing and agent fields are never loaded); no property-level row is published.
+
+    | County (district, retrieved) | Complexes (built before 1980) | Duplex to fourplex | Units listed |
+    |---|---:|---:|---|
+    | Tarrant (TAD 2026 roll and parcels, 2026-09-26; state use BC / B) | 2,118 (682) | 7,971 | no |
+    | Dallas (DCAD 2026 data and parcels, 2026-12-08; SPTD B11 / B12) | 4,567 (1,794) | 16,683 | yes, 427,000 units in 3,583 complexes |
+    | Johnson (JCAD 2026 certified export and GIS parcels, 2026-12-08; B1 / B2-B4) | 212 (44) | 897 | no |
+
+    Dallas's listed units come to 1.09 times the ACS count of Dallas County homes in 5+-unit buildings. Block groups with complexes average 35% of homes in 5+-unit buildings (ACS) against 2% without. TAD's and JCAD's exports carry no unit counts; the ACS 5+-unit share stands in. Download URLs and SHA-256 hashes: `data/raw/external/appraisal/manifest.tsv` (gitignored, with the files).
 
 ## Method
 
@@ -80,7 +88,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 
 ## Limits
 
-- Energy burden is by tract (LEAD); block groups add housing characteristics, not burden. The apartment-complex layer covers Tarrant County only so far.
+- Energy burden is by tract (LEAD); block groups add housing characteristics, not burden. The apartment-complex layer covers Tarrant, Dallas and Johnson counties; unit counts only in Dallas.
 - ResStock percentage savings are for average dwellings. The Green Warriors pilot shows measured savings can differ by season (see `tx-home-energy-upgrades`).
 - No upgrade costs yet, so no payback period.
 

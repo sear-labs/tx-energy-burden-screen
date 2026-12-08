@@ -120,10 +120,29 @@ block_groups:
   cv_reliable: 0.15
   cv_caution: 0.30
 apartment_parcels:
-  # Appraisal-district files on this machine, from the tarrant-landvalue-gis snapshots (dfw-appraisal-pull).
-  # Read by named columns only; nothing parcel-level is committed or published (block-group totals only).
+  # Appraisal-district files, read by named columns only (owner, mailing and agent fields never loaded);
+  # nothing parcel-level is committed or published (block-group totals only). Tarrant from the
+  # tarrant-landvalue-gis snapshots; Dallas and Johnson downloaded 2026-12-08 with Jones's OK
+  # (hashes in data/raw/external/appraisal/manifest.tsv).
   tarrant:
+    reader: tad
     county: "439"
     roll: "../tarrant-landvalue-gis/data/raw/tad/roll/2026-09-26/PropertyData.zip"
     parcels: "../tarrant-landvalue-gis/data/raw/tad/parcels/2026-09-26/Parcels.zip"
     credit: "Tarrant Appraisal District, 2026 appraisal roll and parcels (retrieved 2026-09-26)"
+  dallas:
+    reader: dcad
+    county: "113"
+    # dallascad.org/DataProducts.aspx (DCAD2026_CURRENT.ZIP) and GISDataProducts.aspx (PARCEL_GEOM.zip)
+    roll: "data/raw/external/appraisal/dcad/2026-12-08/DCAD2026_CURRENT.zip"
+    parcels: "data/raw/external/appraisal/dcad/2026-12-08/PARCEL_GEOM.zip"
+    parcels_member: "PARCEL_GEOM/PARCEL_GEOM.shp"
+    credit: "Dallas Central Appraisal District, 2026 appraisal data and parcels (retrieved 2026-12-08)"
+  johnson:
+    reader: jcad
+    county: "251"
+    # johnsoncad.com/downloads: 2026 certified export (BATCH_896) and JCAD GIS data (2026-03-10)
+    roll: "data/raw/external/appraisal/jcad/2026-12-08/BATCH_896.all_.zip"
+    parcels: "data/raw/external/appraisal/jcad/2026-12-08/jcad_gis_2026-03-10.zip"
+    parcels_member: "2026-03-10/Parcels.shp"
+    credit: "Johnson Central Appraisal District, 2026 certified export and GIS parcels (retrieved 2026-12-08)"

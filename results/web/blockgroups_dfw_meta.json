@@ -35,9 +35,28 @@
       "credit": "Tarrant Appraisal District, 2026 appraisal roll and parcels (retrieved 2026-09-26)",
       "parcels": 10089,
       "complexes": 2118,
+      "complexes_with_units": 0,
       "outside_block_groups": 0,
       "unmatched_to_polygon": 43
+    },
+    "dallas": {
+      "county_fips": "113",
+      "credit": "Dallas Central Appraisal District, 2026 appraisal data and parcels (retrieved 2026-12-08)",
+      "parcels": 21250,
+      "complexes": 4567,
+      "complexes_with_units": 3583,
+      "outside_block_groups": 0,
+      "unmatched_to_polygon": 47
+    },
+    "johnson": {
+      "county_fips": "251",
+      "credit": "Johnson Central Appraisal District, 2026 certified export and GIS parcels (retrieved 2026-12-08)",
+      "parcels": 1109,
+      "complexes": 212,
+      "complexes_with_units": 0,
+      "outside_block_groups": 0,
+      "unmatched_to_polygon": 2
     }
   },
-  "apartment_note": "Appraisal-district apartment complexes (state use code BC) and duplex-to-fourplex properties (B), summed by block group; Tarrant County only so far. Unit counts are not in the TAD export: use apartment_5plus_share (ACS) for homes in larger buildings."
+  "apartment_note": "Appraisal-district apartment complexes (state use code BC) and duplex-to-fourplex properties, summed by block group, in Tarrant, Dallas and Johnson counties (TEIF's three). apartment_units is known only in Dallas (DCAD lists units); Tarrant and Johnson exports carry none, so use apartment_5plus_share (ACS) there."
 }

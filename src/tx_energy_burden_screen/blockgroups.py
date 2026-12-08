@@ -100,6 +100,8 @@ def apartments_by_blockgroup(apts: pd.DataFrame, bg_of_point: pd.Series) -> pd.D
         "apartment_median_year_built": cx[cx.year_built > 1800].groupby("block_group").year_built.median(),
         "small_multifamily_properties": a[a.kind == "small"].groupby("block_group").size(),
     })
+    if "units" in a and a.units.notna().any():           # only where the district lists units (Dallas)
+        out["apartment_units"] = cx.groupby("block_group").units.sum(min_count=1)
     for c in ["apartment_complexes", "apartment_complexes_before_1980", "small_multifamily_properties"]:
         out[c] = out[c].fillna(0).astype(int)
     return out.rename_axis("block_group").reset_index()

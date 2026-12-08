@@ -50,8 +50,10 @@ headline numbers; publishing needs Jones's "push and merge" there):**
   10 DFW core counties. No block-group burden (LEAD is tract-level): a block
   group shows its tract's, labelled so. ACS 2020-2024 housing shares carry
   MOEs and are withheld above 20 points (caution above 10). Appraisal
-  apartments are block-group totals only, never property rows (Tarrant now;
-  Dallas and Johnson CAD files need Jones's OK to download). TAD's export has
+  apartments are block-group totals only, never property rows: Tarrant (TAD),
+  Dallas (DCAD) and Johnson (JCAD), the last two downloaded 2026-12-08 with
+  Jones's OK. Owner files (DCAD ACCOUNT_INFO, MULTI_OWNER, APPLIED_STD_EXEMPT;
+  JCAD externalnal's name/mail/agent columns) are never read. TAD's export has
   the NoOfUnits label but no value: do not try to derive units from it.
 
 **Four-axes answers (standard Part 2c):** actively developed, one writer
