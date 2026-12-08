@@ -39,6 +39,13 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - **Boundaries:** City of Fort Worth (CC BY 4.0), City of Dallas, City of Arlington. Only the name and type columns are read.
   - **Transportation:** each area takes the housing-unit-weighted mean of its tracts' shares.
 
+`python scripts/export_blockgroups.py` writes the block-group layer for the 10 DFW core counties (Collin, Dallas, Denton, Ellis, Johnson, Kaufman, Parker, Rockwall, Tarrant, Wise):
+- **`results/web/blockgroups_dfw.geojson`** (with `blockgroups_dfw_meta.json`) and **`results/tables/blockgroups_dfw.csv`:** 4,316 block groups.
+  - **No block-group burden.** LEAD publishes energy burden by tract only, so each block group carries its tract's burden and payoff (`tract_*` fields), labelled as the tract's.
+  - **Housing characteristics, ACS 2020-2024 5-year** (tables-based summary file, downloaded 2026-12-08): households, renter share, share of homes in buildings of 5+ units, built before 1980, heated with electricity, people below 200% of the poverty line, and median household income. Each has its 90% margin of error. Share MOEs use the Census Bureau's proportion formula.
+  - **Withheld where the data do not support it:** a share whose margin of error exceeds 20 percentage points is left blank, and one above 10 points is marked "use with caution". Median income is blank when its coefficient of variation exceeds 30% (caution above 15%). Between 670 (5+ units) and 1,239 (poverty) of the 4,316 block groups are blank for each measure; `*_reliability` says why.
+  - **Apartment complexes from appraisal-district parcels, Tarrant County so far:** complexes (state use code BC; 2,118 parcels), how many were built before 1980, their building area and median year built, and duplex-to-fourplex properties (B), summed by block group. Source: Tarrant Appraisal District 2026 roll and parcels (retrieved 2026-09-26), read by named columns only. No property-level row is published. TAD's export does not carry unit counts; the ACS 5+-unit share stands in. Dallas and Johnson appraisal districts are next.
+
 ## Method
 
 - **Burden:** DOE LEAD 2022 (Ma 2024, doi:10.25984/2504170). LEAD gives each tract's households in cells of income band × tenure × building age × building type × heating fuel, with summed income and energy spending. A tract's burden is summed energy spending over summed income. "Above 6%" counts low-income cells whose average burden is at or above 6%. LEAD reports cell averages, so this count is approximate.
@@ -73,7 +80,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 
 ## Limits
 
-- Tracts, not block groups. Block groups, and an apartment-complex layer from appraisal-district parcels, are next.
+- Energy burden is by tract (LEAD); block groups add housing characteristics, not burden. The apartment-complex layer covers Tarrant County only so far.
 - ResStock percentage savings are for average dwellings. The Green Warriors pilot shows measured savings can differ by season (see `tx-home-energy-upgrades`).
 - No upgrade costs yet, so no payback period.
 

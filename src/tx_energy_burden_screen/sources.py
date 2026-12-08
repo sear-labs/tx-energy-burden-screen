@@ -198,3 +198,61 @@ def lai_tracts(cfg: dict) -> pd.DataFrame:
     d = pd.DataFrame(rows).drop_duplicates("GEOID")
     d.to_parquet(out, index=False)
     return d
+
+
+# --- appraisal-district apartments (local files, never committed) -------------
+# Only these roll columns are read: no owner name, mailing address or agent ever
+# leaves the zip. Parcel polygons: TAXPIN only.
+TAD_ROLL_COLUMNS = ["RP", "Account_Num", "State_Use_Code", "Property_Class", "Year_Built", "Living_Area",
+                    "Gross_Building_Area", "GIS_Link"]
+
+
+def tad_apartments(spec: dict) -> gpd.GeoDataFrame:
+    """Tarrant Appraisal District multifamily properties as points (parcel
+    representative points), one row per parcel: kind "complex" (state use BC,
+    apartment complexes) or "small" (B: duplex to fourplex), year built (the
+    oldest account on the parcel) and building area. Accounts sharing a parcel
+    (condominium units) are merged on TAXPIN first."""
+    import pyogrio
+
+    with zipfile.ZipFile(ROOT / spec["roll"]) as z:
+        (name,) = [n for n in z.namelist() if n.lower().endswith(".txt")]
+        with z.open(name) as fh:
+            r = pd.read_csv(fh, sep="|", usecols=TAD_ROLL_COLUMNS, dtype=str, encoding="latin-1",
+                            keep_default_na=False)
+    r = r.apply(lambda c: c.str.strip())
+    r = r[r.RP.isin(["R", "C"]) & r.State_Use_Code.isin(["B", "BC"])].drop_duplicates("Account_Num")
+    for c in ["Year_Built", "Living_Area", "Gross_Building_Area"]:
+        r[c] = pd.to_numeric(r[c].replace("", None), errors="coerce")
+    r["sqft"] = r.Gross_Building_Area.where(r.Gross_Building_Area > 0, r.Living_Area)
+    r["year_built"] = r.Year_Built.where(r.Year_Built > 1800)
+    p = r.groupby("GIS_Link").agg(kind=("State_Use_Code", lambda s: "complex" if (s == "BC").any() else "small"),
+                                  year_built=("year_built", "min"), building_sqft=("sqft", "sum"),
+                                  accounts=("Account_Num", "size")).reset_index()
+    with zipfile.ZipFile(ROOT / spec["parcels"]) as z:
+        (shp,) = [n for n in z.namelist() if n.lower().endswith(".shp")]
+    g = pyogrio.read_dataframe(f"/vsizip/{(ROOT / spec['parcels']).as_posix()}/{shp}", columns=["TAXPIN"])
+    g["TAXPIN"] = g.TAXPIN.fillna("").str.strip()
+    g = g[g.TAXPIN.isin(set(p.GIS_Link))]
+    g = g.dissolve("TAXPIN").reset_index()
+    g["geometry"] = g.representative_point()
+    out = gpd.GeoDataFrame(p.merge(g, left_on="GIS_Link", right_on="TAXPIN"), geometry="geometry", crs=g.crs)
+    out.attrs["unmatched"] = int(len(p) - len(out))
+    return out.drop(columns=["GIS_Link"]).to_crs(4326)
+
+
+def blockgroup_shapes(cfg: dict) -> gpd.GeoDataFrame:
+    """2020 block groups in the configured counties, dissolved from the 2020
+    TIGER blocks already used for apportioning (no separate download)."""
+    out = CACHE / "census" / "blockgroups_dfw.parquet"
+    if out.exists():
+        return gpd.read_parquet(out)
+    import pyogrio
+    path = census_zip(cfg["blocks"]["url"])
+    b = pyogrio.read_dataframe(f"/vsizip/{path.as_posix()}", columns=["GEOID20", "COUNTYFP20", "ALAND20"])
+    b = b[b.COUNTYFP20.isin(cfg["blocks"]["counties"])]      # an OGR where clause on this zip returned 0 rows
+    b["block_group"] = b.GEOID20.str[:12]
+    g = b.dissolve("block_group", aggfunc={"ALAND20": "sum"}).reset_index()
+    g = g.rename(columns={"ALAND20": "land_m2"})[["block_group", "land_m2", "geometry"]]
+    g.to_parquet(out)
+    return g

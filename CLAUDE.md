@@ -46,6 +46,13 @@ headline numbers; publishing needs Jones's "push and merge" there):**
   CNT H+T: H+T's licence bars redistribution. LAI v3 is 2012-2016 ACS on 2010
   tracts, crosswalked to 2020 tracts by block housing units; label the vintage.
   Cylinder propane goes in the #3 calculator as a user input, not here.
+- **Block groups** (Jones, 2026-12-08, moved up from the week of Dec 14):
+  10 DFW core counties. No block-group burden (LEAD is tract-level): a block
+  group shows its tract's, labelled so. ACS 2020-2024 housing shares carry
+  MOEs and are withheld above 20 points (caution above 10). Appraisal
+  apartments are block-group totals only, never property rows (Tarrant now;
+  Dallas and Johnson CAD files need Jones's OK to download). TAD's export has
+  the NoOfUnits label but no value: do not try to derive units from it.
 
 **Four-axes answers (standard Part 2c):** actively developed, one writer
 for now, not in a syncing folder, published to `sear-labs` (public since 2026-12-07, Jones: "push the tools public"; full history checked first).

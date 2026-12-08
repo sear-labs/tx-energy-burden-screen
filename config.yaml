@@ -106,3 +106,24 @@ transport:
   # "home + transportation" view = low-income home energy burden (LEAD 2022)
   # + this profile's transportation share of income (LAI v3). Labelled as such.
   combined_profile: moderate_income_family
+block_groups:
+  # ACS 2020-2024 5-year, tables-based summary file, block groups (downloaded 2026-12-08, Jones's OK).
+  # Burden is not estimated by block group: LEAD is tract-level, so a block group shows its tract's.
+  vintage: "ACS 2020-2024 5-year"
+  acs_url: "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/"
+  acs_dir: "data/raw/external/census/acs2024_5yr"
+  acs_tables: [b25003, b25024, b25034, b25040, c17002, b19013]
+  # A share is withheld when its 90% MOE exceeds 20 points, flagged "use with caution" above 10.
+  share_moe_reliable: 0.10
+  share_moe_caution: 0.20
+  # Median income: coefficient of variation (MOE / 1.645 / estimate).
+  cv_reliable: 0.15
+  cv_caution: 0.30
+apartment_parcels:
+  # Appraisal-district files on this machine, from the tarrant-landvalue-gis snapshots (dfw-appraisal-pull).
+  # Read by named columns only; nothing parcel-level is committed or published (block-group totals only).
+  tarrant:
+    county: "439"
+    roll: "../tarrant-landvalue-gis/data/raw/tad/roll/2026-09-26/PropertyData.zip"
+    parcels: "../tarrant-landvalue-gis/data/raw/tad/parcels/2026-09-26/Parcels.zip"
+    credit: "Tarrant Appraisal District, 2026 appraisal roll and parcels (retrieved 2026-09-26)"

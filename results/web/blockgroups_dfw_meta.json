@@ -1,0 +1,43 @@
+{
+  "block_groups": 4316,
+  "counties": [
+    "085",
+    "113",
+    "121",
+    "139",
+    "251",
+    "257",
+    "367",
+    "397",
+    "439",
+    "497"
+  ],
+  "acs": "ACS 2020-2024 5-year",
+  "burden": "LEAD 2022 is tract-level: block groups show their tract's burden (tract_*), not their own",
+  "reliability": "shares withheld when the 90% margin of error exceeds 20 percentage points, 'use with caution' above 10; median income withheld when its coefficient of variation exceeds 30%, caution above 15%",
+  "reliability_codes": {
+    "2": "reliable",
+    "1": "use with caution",
+    "0": "too uncertain (value withheld)",
+    "null": "no data"
+  },
+  "withheld": {
+    "renter_share": 731,
+    "apartment_5plus_share": 670,
+    "built_before_1980_share": 813,
+    "electric_heat_share": 899,
+    "below_200pct_poverty_share": 1239,
+    "median_household_income": 944
+  },
+  "apartments": {
+    "tarrant": {
+      "county_fips": "439",
+      "credit": "Tarrant Appraisal District, 2026 appraisal roll and parcels (retrieved 2026-09-26)",
+      "parcels": 10089,
+      "complexes": 2118,
+      "outside_block_groups": 0,
+      "unmatched_to_polygon": 43
+    }
+  },
+  "apartment_note": "Appraisal-district apartment complexes (state use code BC) and duplex-to-fourplex properties (B), summed by block group; Tarrant County only so far. Unit counts are not in the TAD export: use apartment_5plus_share (ACS) for homes in larger buildings."
+}
