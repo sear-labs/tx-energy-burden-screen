@@ -95,3 +95,8 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 ## Licence
 
 MIT. Data: DOE LEAD (CC BY 4.0), HUD LIHTC and HUD/DOT Location Affordability Index v3 (public), Census TIGER and block relationship files (public), NREL ResStock (via `tx-home-energy-upgrades`).
+
+## Contributions
+
+Jones: Conceptualization, Methodology, Software, Formal analysis, Data curation, Validation, Writing – original draft, Supervision, Project administration.
+AI tools: Claude Opus 5.5 (Anthropic) — wrote the code, gathered and checked the data sources, ran the analysis and drafted the documentation; directed and reviewed by Jones.
