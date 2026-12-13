@@ -17,3 +17,4 @@ decided.
 2026-12-07 — Repository made public — reason not recorded — Jones
 2026-12-08 — Partly supersedes 2026-12-07 (tract aggregates only): block groups for the 10 DFW core counties; a block group shows its tract's burden, labelled so — LEAD is tract-level — Jones
 2026-12-08 — Add Dallas (DCAD) and Johnson (JCAD) appraisal files; owner files are never read and apartments are published only as block-group totals — parcel files carry owner details — Jones
+2026-12-13 — Project type: PI-led; Jones is first author — the tools are the PI's idea, carried through by the PI with AI tools — Jones
