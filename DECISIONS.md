@@ -13,6 +13,7 @@ decided.
 2026-12-07 — Home energy burden is the headline; transportation is a separate layer plus a labelled "home + transportation" view — reason not recorded — Jones
 2026-12-07 — Transportation costs from HUD/DOT LAI v3, not CNT H+T — H+T's licence bars redistribution — Jones
 2026-12-07 — Neighbourhood selections for Fort Worth, Dallas and Arlington, each city credited; no need to ask the cities — reason not recorded — Jones
+2026-12-07 — The public demo shows tract aggregates only — reason not recorded — not recorded
 2026-12-07 — Repository made public — reason not recorded — Jones
-2026-12-08 — Block groups for the 10 DFW core counties; a block group shows its tract's burden, labelled so — LEAD is tract-level — Jones
+2026-12-08 — Partly supersedes 2026-12-07 (tract aggregates only): block groups for the 10 DFW core counties; a block group shows its tract's burden, labelled so — LEAD is tract-level — Jones
 2026-12-08 — Add Dallas (DCAD) and Johnson (JCAD) appraisal files; owner files are never read and apartments are published only as block-group totals — parcel files carry owner details — Jones
