@@ -140,3 +140,11 @@ def tract_payoff(mix: pd.DataFrame, per_dwelling: pd.DataFrame, measure: str) ->
                         f"payoff_{measure}_total": g.total.sum()})
     out.index.name = "tract"
     return out.reset_index()
+
+
+def pooled_burden(t: pd.DataFrame) -> float:
+    """Low-income energy burden of a set of tracts: their summed energy
+    spending over their summed income. The same definition areas.apportion
+    uses for every other area, so a region's figure matches its parts
+    (a mean of tract ratios weighted by households does not)."""
+    return float(t.low_income_energy_cost_total.sum() / t.low_income_income_total.sum())

@@ -96,3 +96,12 @@ def test_apportion_splits_by_housing_units_and_flags_single_tract():
     assert r.loc["both", "households"] == pytest.approx(140.0)
     assert pd.isna(r.loc["both", "single_tract"])
     assert r.loc["both", "burden_low_income"] == pytest.approx(100.0 / 1400.0)
+    # the region summary and the area roll-up use one definition
+    assert screen.pooled_burden(t) == pytest.approx(r.loc["both", "burden_low_income"])
+
+
+def test_pooled_burden_is_summed_spending_over_summed_income():
+    t = screen.tract_table(screen.prepare(_lead(), CFG), CFG)
+    assert screen.pooled_burden(t) == pytest.approx((20000 + 24000) / (200000 + 600000))
+    weighted_mean = (t.burden_low_income * t.low_income_households).sum() / t.low_income_households.sum()
+    assert weighted_mean == pytest.approx(0.06)          # the old summary figure differs
