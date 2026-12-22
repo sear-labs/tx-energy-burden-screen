@@ -10,9 +10,10 @@ import pandas as pd
 ADDITIVE = ["households", "income_total", "energy_cost_total", "low_income_households", "low_income_income_total",
             "low_income_energy_cost_total", "low_income_high_burden_households", "payoff_weatherization_total",
             "payoff_heat_pump_total"]
-# Per-household rates averaged by housing units rather than split (transportation share of income)
-MEAN = ["transport_share_moderate_income_family", "transport_share_single_parent",
-        "transport_cost_moderate_income_family", "transport_cost_single_parent"]
+# LAI's modelled household per tract: cost and share are pooled over the area's
+# low-income households (summed cost over summed income), like the burden
+TRANSPORT = ["moderate_income_family", "single_parent"]
+MEAN = [f"transport_{k}_{p}" for p in TRANSPORT for k in ("share", "cost")]
 
 
 def apportion(areas: gpd.GeoDataFrame, blocks: gpd.GeoDataFrame, tracts: pd.DataFrame,
@@ -29,9 +30,16 @@ def apportion(areas: gpd.GeoDataFrame, blocks: gpd.GeoDataFrame, tracts: pd.Data
     for c in ADDITIVE:
         j[c] = j[c] * j.share
     s = j.groupby("area_id")[ADDITIVE + ["HOUSING20"]].sum()
-    for c in mean:
-        ok = j[c].notna()
-        s[c] = (j.loc[ok, c] * j.loc[ok, "HOUSING20"]).groupby(j.loc[ok, "area_id"]).sum() /             j.loc[ok, "HOUSING20"].groupby(j.loc[ok, "area_id"]).sum()
+    for p in TRANSPORT:
+        cost, share = f"transport_cost_{p}", f"transport_share_{p}"
+        if cost not in mean or share not in mean:
+            continue
+        ok = j[cost].notna() & j[share].notna() & (j[share] > 0)
+        w, a = j.loc[ok, "low_income_households"], j.loc[ok, "area_id"]
+        spent = (j.loc[ok, cost] * w).groupby(a).sum()
+        earned = (j.loc[ok, cost] / j.loc[ok, share] * w).groupby(a).sum()
+        s[share] = spent / earned
+        s[cost] = spent / w.groupby(a).sum()
     top = j.groupby(["area_id", "tract"]).HOUSING20.sum().reset_index().sort_values("HOUSING20", ascending=False)
     top = top.groupby("area_id").first()
     s["tracts"] = j.groupby("area_id").tract.nunique()

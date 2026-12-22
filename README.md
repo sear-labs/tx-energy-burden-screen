@@ -37,7 +37,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - **Apportioning:** tract values are split by 2020 census blocks, weighted by housing units. Burden is summed spending over summed income.
   - **Single-tract areas:** where 95% of an area's homes are in one tract (486 of 696), `single_tract` names that tract, and its numbers are that tract's. Associations can overlap; each is computed on its own.
   - **Boundaries:** City of Fort Worth (CC BY 4.0), City of Dallas, City of Arlington. Only the name and type columns are read.
-  - **Transportation:** each area takes the housing-unit-weighted mean of its tracts' shares.
+  - **Transportation:** like the burden, summed cost over summed income: LAI's modelled cost and income (cost / share) for each tract, counted once per low-income household in the area.
 
 `python scripts/export_blockgroups.py` writes the block-group layer for the 10 DFW core counties (Collin, Dallas, Denton, Ellis, Johnson, Kaufman, Parker, Rockwall, Tarrant, Wise):
 - **`results/web/blockgroups_dfw.geojson`** (with `blockgroups_dfw_meta.json`) and **`results/tables/blockgroups_dfw.csv`:** 4,316 block groups.
@@ -78,9 +78,9 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 | Weatherization payoff per low-income household | about $273/yr | about $318/yr |
 | Heat pump payoff per low-income household | about $259/yr | about $306/yr |
 | Tax-credit properties (low-income units) | 2,844 (259,000) | 616 (74,000) |
-| Transportation share of income, family at 80% AMI (LAI v3, 2012-2016) | 26.5% | 23.4% |
-| Same, single parent at 50% AMI | 39.4% | 34.4% |
-| "Home + transportation", low-income households | 32.4% | 28.5% |
+| Transportation share of income, family at 80% AMI (LAI v3, 2012-2016) | 25.2% | 22.6% |
+| Same, single parent at 50% AMI | 37.4% | 33.1% |
+| "Home + transportation", low-income households | 31.3% | 28.3% |
 
 - **Counties with the most burdened low-income households:** Harris (302,000), Dallas (185,000), Tarrant (130,000), Bexar (125,000) and Hidalgo (83,000).
 - **Where burden is highest:** rural West and East Texas and the Panhandle. The burdened households, though, are concentrated in the metros.

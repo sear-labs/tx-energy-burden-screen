@@ -100,6 +100,34 @@ def test_apportion_splits_by_housing_units_and_flags_single_tract():
     assert screen.pooled_burden(t) == pytest.approx(r.loc["both", "burden_low_income"])
 
 
+def test_transport_pools_modelled_cost_over_modelled_income():
+    import geopandas as gpd
+    from shapely.geometry import Point, box
+
+    from tx_energy_burden_screen import areas
+
+    pts = [(0.5, 0.5, "A", 1), (5.5, 0.5, "B", 1)]
+    b = gpd.GeoDataFrame({"tract": [p[2] for p in pts], "HOUSING20": [p[3] for p in pts]},
+                         geometry=[Point(p[0], p[1]) for p in pts], crs=3083)
+    t = pd.DataFrame({"tract": ["A", "B"], **{c: [100.0, 40.0] for c in areas.ADDITIVE}})
+    t["low_income_households"] = [10.0, 30.0]
+    t["low_income_income_total"] = [1000.0, 400.0]
+    t["low_income_energy_cost_total"] = [80.0, 20.0]
+    # modelled incomes 40,000 and 60,000
+    t["transport_cost_moderate_income_family"] = [10_000.0, 12_000.0]
+    t["transport_share_moderate_income_family"] = [0.25, 0.20]
+    t["transport_cost_single_parent"] = [None, 9_000.0]
+    t["transport_share_single_parent"] = [None, 0.30]
+    want = (10_000 * 10 + 12_000 * 30) / (40_000 * 10 + 60_000 * 30)
+    assert screen.pooled_transport(t, "moderate_income_family") == pytest.approx(want)
+    assert screen.pooled_transport(t, "single_parent") == pytest.approx(0.30)   # tract A has no LAI
+    a = gpd.GeoDataFrame({"area_id": ["both"]}, geometry=[box(0, 0, 6, 1)], crs=3083)
+    r = areas.apportion(a, b, t).set_index("area_id")
+    assert r.loc["both", "transport_share_moderate_income_family"] == pytest.approx(want)
+    assert r.loc["both", "home_plus_transport_low_income"] == pytest.approx(
+        screen.pooled_burden(t) + screen.pooled_transport(t, "moderate_income_family"))
+
+
 def test_pooled_burden_is_summed_spending_over_summed_income():
     t = screen.tract_table(screen.prepare(_lead(), CFG), CFG)
     assert screen.pooled_burden(t) == pytest.approx((20000 + 24000) / (200000 + 600000))

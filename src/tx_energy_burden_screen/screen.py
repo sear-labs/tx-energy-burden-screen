@@ -148,3 +148,16 @@ def pooled_burden(t: pd.DataFrame) -> float:
     uses for every other area, so a region's figure matches its parts
     (a mean of tract ratios weighted by households does not)."""
     return float(t.low_income_energy_cost_total.sum() / t.low_income_income_total.sum())
+
+
+def pooled_transport(t: pd.DataFrame, profile: str, weight: str = "low_income_households") -> float:
+    """Transportation share of a set of tracts on the burden's definition:
+    summed cost over summed income, each tract counted once per low-income
+    household. LAI models one household per tract, so its income is
+    cost / share (80% or 50% of the area's median), not LEAD's income.
+    Tracts without LAI are left out."""
+    cost, share = t[f"transport_cost_{profile}"], t[f"transport_share_{profile}"]
+    ok = cost.notna() & share.notna() & (share > 0)
+    w = t.loc[ok, weight]
+    return float((cost[ok] * w).sum() / (cost[ok] / share[ok] * w).sum())
+
