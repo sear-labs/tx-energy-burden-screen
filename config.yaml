@@ -112,7 +112,7 @@ block_groups:
   vintage: "ACS 2020-2024 5-year"
   acs_url: "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/"
   acs_dir: "data/raw/external/census/acs2024_5yr"
-  acs_tables: [b25003, b25024, b25034, b25040, c17002, b19013]
+  acs_tables: [b25003, b25024, b25034, b25040, c17002, b19013, b25044, b28002]   # last two added 2026-12-22
   # A share is withheld when its 90% MOE exceeds 20 points, flagged "use with caution" above 10.
   share_moe_reliable: 0.10
   share_moe_caution: 0.20
@@ -146,3 +146,13 @@ apartment_parcels:
     parcels: "data/raw/external/appraisal/jcad/2026-12-08/jcad_gis_2026-03-10.zip"
     parcels_member: "2026-03-10/Parcels.shp"
     credit: "Johnson Central Appraisal District, 2026 certified export and GIS parcels (retrieved 2026-12-08)"
+
+# --- hazard and vulnerability layers (Jones agreed the list 2026-12-22; downloads approved that day) ---
+svi:
+  # CDC/ATSDR Social Vulnerability Index 2022, Texas tracts ranked within Texas (2020 tracts)
+  url: "https://svi.cdc.gov/Documents/Data/2022/csv/states/Texas.csv"
+  file: "svi2022/SVI_2022_Texas.csv"
+nri:
+  # FEMA National Risk Index, census tracts (FEMA's ArcGIS Online service; hazards.fema.gov refuses scripts)
+  url: "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0"
+

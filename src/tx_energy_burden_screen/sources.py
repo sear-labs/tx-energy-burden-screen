@@ -324,3 +324,75 @@ def jcad_apartments(spec: dict) -> gpd.GeoDataFrame:
 
 def apartments(spec: dict) -> gpd.GeoDataFrame:
     return {"tad": tad_apartments, "dcad": dcad_apartments, "jcad": jcad_apartments}[spec["reader"]](spec)
+
+
+SVI_THEMES = {"RPL_THEMES": "svi_overall", "RPL_THEME1": "svi_socioeconomic", "RPL_THEME2": "svi_household",
+              "RPL_THEME3": "svi_minority_language", "RPL_THEME4": "svi_housing_transport"}
+
+
+def svi_tracts(cfg: dict) -> pd.DataFrame:
+    """CDC/ATSDR Social Vulnerability Index 2022, Texas tracts ranked within
+    Texas: percentiles 0-1, higher is more vulnerable. -999 (no estimate) is
+    NaN. A percentile rank of ACS 2018-2022, not a measured quantity."""
+    from . import fetch
+    path = fetch.fetch(cfg["svi"]["url"], cfg["svi"]["file"])
+    d = pd.read_csv(path, dtype={"FIPS": str}, encoding="utf-8-sig", usecols=["FIPS", *SVI_THEMES])
+    d = d.rename(columns={"FIPS": "tract", **SVI_THEMES})
+    num = list(SVI_THEMES.values())
+    d[num] = d[num].mask(d[num] < 0)
+    return d
+
+
+NRI_FIELDS = {"RISK_RATNG": "nri_risk_rating", "RISK_SCORE": "nri_risk_score",
+              "HWAV_RISKR": "nri_heat_wave_rating", "HWAV_RISKS": "nri_heat_wave_score",
+              "IFLD_RISKR": "nri_inland_flood_rating", "IFLD_RISKS": "nri_inland_flood_score",
+              "RESL_RATNG": "nri_resilience_rating", "RESL_SCORE": "nri_resilience_score"}
+
+
+def nri_tracts(cfg: dict) -> pd.DataFrame:
+    """FEMA National Risk Index, Texas tracts: composite risk, heat wave and
+    inland flooding (renamed from riverine, IFLD_*), and community resilience.
+    Scores are national percentiles 0-100; ratings are FEMA's five words."""
+    from . import arcgis, fetch
+    out = CACHE / "fema" / f"nri_tracts_{cfg['state_fips']}.parquet"
+    if out.exists():
+        return pd.read_parquet(out)
+    d = arcgis.query(cfg["nri"]["url"], fetch.fetch, f"fema/nri_tracts_{cfg['state_fips']}",
+                     where=f"STCOFIPS LIKE '{cfg['state_fips']}%'",
+                     out_fields=",".join(["TRACTFIPS", "NRI_VER", *NRI_FIELDS]), geometry=False, chunk=200)
+    d = d.rename(columns={"TRACTFIPS": "tract", "NRI_VER": "nri_version", **NRI_FIELDS})
+    d = d[["tract", "nri_version", *NRI_FIELDS.values()]]       # cached pages may carry more fields
+    if d.tract.duplicated().any():
+        raise RuntimeError("NRI returned a tract twice")
+    d.to_parquet(out, index=False)
+    return d
+
+
+def flood_zones(cfg: dict, bbox4326: tuple[float, float, float, float]) -> gpd.GeoDataFrame:
+    """FEMA NFHL 1% and 0.2% annual-chance zones intersecting a lon/lat box,
+    classified (flood.classify). Geometry is generalised to about 1 m by the
+    server to keep pages small."""
+    from . import arcgis, fetch, flood
+    out = CACHE / "fema" / "nfhl_zones_dfw.parquet"
+    if out.exists():
+        return gpd.read_parquet(out)
+    z = arcgis.query(flood.NFHL_ZONES, fetch.fetch, "fema/nfhl_zones_dfw", where=flood.WHERE,
+                     out_fields=flood.FIELDS, bbox4326=bbox4326, max_offset_deg=1e-5)
+    z = flood.classify(z)
+    z.to_parquet(out)
+    return z
+
+
+def block_polygons(cfg: dict) -> gpd.GeoDataFrame:
+    """2020 census blocks with housing units, as polygons, in the configured
+    counties (from the TIGER blocks already cached)."""
+    out = CACHE / "census" / "block_polygons_dfw.parquet"
+    if out.exists():
+        return gpd.read_parquet(out)
+    import pyogrio
+    path = census_zip(cfg["blocks"]["url"])
+    b = pyogrio.read_dataframe(f"/vsizip/{path.as_posix()}", columns=["GEOID20", "COUNTYFP20", "HOUSING20"])
+    b = b[b.COUNTYFP20.isin(cfg["blocks"]["counties"]) & (b.HOUSING20 > 0)][["GEOID20", "HOUSING20", "geometry"]]
+    b.to_parquet(out)
+    return b
+

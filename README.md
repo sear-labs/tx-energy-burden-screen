@@ -22,7 +22,9 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
   - renter, 5+-unit apartment, pre-1980 and electric-heat shares;
   - payoff per low-income household and in total, for each measure;
   - tax-credit properties and units in the tract;
-  - transportation share of income and cost for two modelled households, and the "home + transportation" figure (see Method).
+  - transportation share of income and cost for two modelled households, and the "home + transportation" figure (see Method);
+  - CDC/ATSDR Social Vulnerability Index 2022 (`svi_*`): overall and its four themes, as percentiles among Texas tracts (0-1, higher is more vulnerable). A rank of ACS 2018-2022 estimates, not a measured quantity; 53 tracts have none;
+  - FEMA National Risk Index, December 2025 (`nri_*`): composite risk, heat wave, inland flooding (FEMA renamed riverine flooding `IFLD_*`) and community resilience, each as a national percentile score and FEMA's rating.
 - **`lihtc_properties.csv`:** each HUD tax-credit property in Texas with coordinates (2,844 of 2,999) with units, low-income units, year placed in service, targeting fields, whether it is no longer monitored for LIHTC compliance, its tract, and the tract's burden and payoff. The public file carries no contact names or phone numbers, and the street address is not read.
 - **`per_dwelling_savings.csv`:** ResStock percentage savings by county, housing type, heating fuel and measure, from `tx-home-energy-upgrades`.
 - **`summary.json`:** headline numbers for Texas and each region.
@@ -42,8 +44,10 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 `python scripts/export_blockgroups.py` writes the block-group layer for the 10 DFW core counties (Collin, Dallas, Denton, Ellis, Johnson, Kaufman, Parker, Rockwall, Tarrant, Wise):
 - **`results/web/blockgroups_dfw.geojson`** (with `blockgroups_dfw_meta.json`) and **`results/tables/blockgroups_dfw.csv`:** 4,316 block groups.
   - **No block-group burden.** LEAD publishes energy burden by tract only, so each block group carries its tract's burden and payoff (`tract_*` fields), labelled as the tract's.
-  - **Housing characteristics, ACS 2020-2024 5-year** (tables-based summary file, downloaded 2026-12-08): households, renter share, share of homes in buildings of 5+ units, built before 1980, heated with electricity, people below 200% of the poverty line, and median household income. Each has its 90% margin of error. Share MOEs use the Census Bureau's proportion formula.
+  - **Housing characteristics, ACS 2020-2024 5-year** (tables-based summary file, downloaded 2026-12-08): households, renter share, share of homes in buildings of 5+ units, built before 1980, heated with electricity, people below 200% of the poverty line, median household income, households with no vehicle (B25044) and households without an internet subscription (B28002; the last two added 2026-12-22). Each has its 90% margin of error. Share MOEs use the Census Bureau's proportion formula.
   - **Withheld where the data do not support it:** a share whose margin of error exceeds 20 percentage points is left blank, and one above 10 points is marked "use with caution". Median income is blank when its coefficient of variation exceeds 30% (caution above 15%). Between 670 (5+ units) and 1,239 (poverty) of the 4,316 block groups are blank for each measure; `*_reliability` says why.
+  - **Flood zones, FEMA National Flood Hazard Layer:** the share of the block group's homes in the 1% annual-chance floodplain (Special Flood Hazard Area), in its floodway, and in the 0.2% annual-chance zone. Each 2020 census block's area share in the zone is weighted by its housing units, so homes are assumed spread evenly within a block. FEMA maps river and coastal flooding, not every street that floods, so a zero is not "safe".
+  - **The tract's SVI and National Risk Index** (`tract_svi_*`, `tract_nri_*`), labelled as the tract's.
   - **Apartment complexes from appraisal-district parcels, in TEIF's three counties:** complexes, how many were built before 1980, their building area and median year built, and duplex-to-fourplex properties, summed by block group. Read by named columns only (owner, mailing and agent fields are never loaded); no property-level row is published.
 
     | County (district, retrieved) | Complexes (built before 1980) | Duplex to fourplex | Units listed |
@@ -88,7 +92,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 
 ## Limits
 
-- Energy burden is by tract (LEAD); block groups add housing characteristics, not burden. The apartment-complex layer covers Tarrant, Dallas and Johnson counties; unit counts only in Dallas.
+- Energy burden, SVI and the National Risk Index are by tract; block groups add housing characteristics and flood-zone shares, not burden. The apartment-complex layer covers Tarrant, Dallas and Johnson counties; unit counts only in Dallas.
 - ResStock percentage savings are for average dwellings. The Green Warriors pilot shows measured savings can differ by season (see `tx-home-energy-upgrades`).
 - No upgrade costs yet, so no payback period.
 

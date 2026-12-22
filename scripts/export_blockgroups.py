@@ -17,11 +17,28 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from tx_energy_burden_screen import blockgroups, sources  # noqa: E402
+from tx_energy_burden_screen import areal, blockgroups, sources  # noqa: E402
 
 TRACT_COLS = {"burden_all": "tract_burden_all", "burden_low_income": "tract_burden_low_income",
               "payoff_weatherization_per_low_income_household": "tract_weatherization_savings_per_year",
-              "payoff_heat_pump_per_low_income_household": "tract_heat_pump_savings_per_year"}
+              "payoff_heat_pump_per_low_income_household": "tract_heat_pump_savings_per_year",
+              **{c: f"tract_{c}" for c in [*sources.SVI_THEMES.values(), *sources.NRI_FIELDS.values()]}}
+FLOOD = {"sfha": "homes_in_floodplain_share", "floodway": "homes_in_floodway_share",
+         "x500": "homes_in_500yr_floodplain_share"}
+
+
+def flood_shares(cfg: dict, shapes: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Share of each block group's homes in FEMA flood zones: each block's
+    area share in the zone, weighted by its 2020 housing units (homes are
+    assumed spread evenly over a block)."""
+    bbox = tuple(round(float(v), 4) for v in shapes.to_crs(4326).total_bounds)
+    z = sources.flood_zones(cfg, bbox)
+    bp = sources.block_polygons(cfg).set_index("GEOID20")
+    out = pd.DataFrame(index=pd.Index(sorted(bp.index.str[:12].unique()), name="block_group"))
+    for cls, col in FLOOD.items():
+        s = areal.share_in(bp, z[z[cls]])
+        out[col] = areal.weighted_share(s.share, bp.HOUSING20, bp.index.str[:12])
+    return out.reset_index()
 
 
 def main() -> None:
@@ -38,6 +55,8 @@ def main() -> None:
 
     shapes = sources.blockgroup_shapes(cfg)
     g = shapes.merge(d, on="block_group", how="inner")
+    g = g.merge(flood_shares(cfg, shapes), on="block_group", how="left")
+    g[list(FLOOD.values())] = g[list(FLOOD.values())].fillna(0)   # no homes in a mapped zone
 
     # appraisal-district apartments, by county where a source is configured
     parts, notes = [], {}
@@ -65,8 +84,10 @@ def main() -> None:
     w = g.to_crs(4326).copy()
     w["geometry"] = w.geometry.simplify(0.0002, preserve_topology=True)
     for c in w.columns:
-        if c.endswith("_share") or c.endswith("_share_moe") or c.startswith("tract_burden"):
+        if c.endswith("_share") or c.endswith("_share_moe") or c.startswith(("tract_burden", "tract_svi")):
             w[c] = w[c].round(3)
+        elif c.startswith("tract_nri") and c.endswith("_score"):
+            w[c] = w[c].round(1)
     for c in ["households", "households_moe", "median_household_income", "median_household_income_moe",
               "tract_weatherization_savings_per_year", "tract_heat_pump_savings_per_year",
               "apartment_building_sqft", "apartment_median_year_built"]:
@@ -88,6 +109,11 @@ def main() -> None:
                               "null": "no data"},
         "withheld": {c.replace("_reliability", ""): int((w[c] == 0).sum())
                      for c in w.columns if c.endswith("_reliability")},
+        "flood": ("Share of the block group's homes in FEMA NFHL zones: the 1% annual-chance floodplain (SFHA), "
+                  "its floodway, and the 0.2% annual-chance zone. Each 2020 block's area share in the zone, weighted "
+                  "by its housing units; zone X without a subtype is minimal hazard, not safe."),
+        "svi": "CDC/ATSDR SVI 2022, tract percentile among Texas tracts (0-1, higher is more vulnerable); the tract's, not the block group's",
+        "nri": "FEMA National Risk Index, the tract's: scores are national percentiles (0-100), ratings FEMA's",
         "apartments": notes,
         "apartment_note": ("Appraisal-district apartment complexes (state use code BC) and duplex-to-fourplex "
                            "properties, summed by block group, in Tarrant, Dallas and Johnson counties (TEIF's three). "
