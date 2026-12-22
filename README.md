@@ -73,7 +73,7 @@ Regions, thresholds and measures are in `config.yaml`. `python scripts/export_we
 |---|---:|---:|
 | Households | 10.5 million | 2.83 million |
 | Low-income households (≤ 80% AMI) | 4.17 million | 1.07 million |
-| Their average energy burden | 6.3% | 5.9% |
+| Their energy burden (summed spending over summed income) | 6.1% | 5.8% |
 | Low-income households above 6% burden | about 2.0 million | about 473,000 |
 | Weatherization payoff per low-income household | about $273/yr | about $318/yr |
 | Heat pump payoff per low-income household | about $259/yr | about $306/yr |
