@@ -74,9 +74,10 @@ def summarize(t: pd.DataFrame, props: pd.DataFrame, cfg: dict, label: str) -> di
         "low_income_high_burden_households": round(float(hb)),
         "burden_low_income": round(screen.pooled_burden(t), 4),
         "lihtc_properties": int(len(props)), "lihtc_low_income_units": int(props.LI_UNITS.sum()),
-        "transport_share_moderate_income_family_hh_weighted": round(float(
-            (t.transport_share_moderate_income_family * t.households).sum()
-            / t.households[t.transport_share_moderate_income_family.notna()].sum()), 4),
+        **{f"transport_share_{p}_low_income": round(screen.pooled_transport(t, p), 4)
+           for p in ("moderate_income_family", "single_parent")},
+        "home_plus_transport_low_income": round(
+            screen.pooled_burden(t) + screen.pooled_transport(t, "moderate_income_family"), 4),
         "tracts_without_transport": int(t.transport_share_moderate_income_family.isna().sum()),
         "payoff_per_low_income_household": {
             m: round(float(t[f"payoff_{m}_total"].sum() / li), 1) for m in cfg["payoff"]["measures"]},
