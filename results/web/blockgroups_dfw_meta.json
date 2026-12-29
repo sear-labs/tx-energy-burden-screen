@@ -27,8 +27,13 @@
     "built_before_1980_share": 813,
     "electric_heat_share": 899,
     "below_200pct_poverty_share": 1239,
+    "no_vehicle_share": 150,
+    "no_internet_subscription_share": 244,
     "median_household_income": 944
   },
+  "flood": "Share of the block group's homes in FEMA NFHL zones: the 1% annual-chance floodplain (SFHA), its floodway, and the 0.2% annual-chance zone. Each 2020 block's area share in the zone, weighted by its housing units; zone X without a subtype is minimal hazard, not safe.",
+  "svi": "CDC/ATSDR SVI 2022, tract percentile among Texas tracts (0-1, higher is more vulnerable); the tract's, not the block group's",
+  "nri": "FEMA National Risk Index, the tract's: scores are national percentiles (0-100), ratings FEMA's",
   "apartments": {
     "tarrant": {
       "county_fips": "439",

@@ -11,6 +11,9 @@ file, each with its 90% margin of error:
 - share built before 1980 (B25034);
 - share of occupied homes heated with electricity (B25040);
 - share of people below 200% of the poverty line (C17002);
+- share of households with no vehicle (B25044, owners and renters);
+- share of households without an internet subscription (B28002: access
+  without a subscription, or no access);
 - median household income (B19013).
 
 A value whose margin of error is too wide is withheld (null), not shown with a
@@ -34,6 +37,8 @@ MEASURES = {
     "built_before_1980_share": ("b25034", [7, 8, 9, 10, 11], 1),   # 1970-79 back to 1939 or earlier
     "electric_heat_share": ("b25040", [4], 1),
     "below_200pct_poverty_share": ("c17002", [2, 3, 4, 5, 6, 7], 1),
+    "no_vehicle_share": ("b25044", [3, 10], 1),                    # owner and renter, no vehicle
+    "no_internet_subscription_share": ("b28002", [12, 13], 1),     # access without subscription, no access
 }
 
 

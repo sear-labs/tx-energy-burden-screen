@@ -121,6 +121,7 @@ def main() -> None:
     w = transport.tract_weights(sources.block_relationship(cfg), sources.block_housing(cfg))
     t = t.merge(transport.transport_table(sources.lai_tracts(cfg), w, tc["profiles"]), on="tract", how="left")
     t["home_plus_transport_low_income"] = t.burden_low_income + t[f"transport_share_{tc['combined_profile']}"]
+    t = t.merge(sources.svi_tracts(cfg), on="tract", how="left").merge(sources.nri_tracts(cfg), on="tract", how="left")
     t = t.sort_values("low_income_high_burden_households", ascending=False)
     keep = [c for c in cfg["lihtc"]["fields"] if c not in ("LAT", "LON")] + ["LAT", "LON", "tract"]
     props = pts[keep].merge(t[["tract", "county", "burden_low_income", "low_income_high_burden_households",
