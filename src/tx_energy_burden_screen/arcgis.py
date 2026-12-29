@@ -33,6 +33,8 @@ def query(url: str, fetch: Fetch, name: str, where: str = "1=1", out_fields: str
     oid_field, oids = ids.get("objectIdFieldName"), sorted(ids.get("objectIds") or [])
     if not oids:
         return gpd.GeoDataFrame(geometry=[], crs=4326) if geometry else pd.DataFrame()
+    if out_fields != "*" and oid_field not in out_fields.split(","):
+        out_fields = f"{oid_field},{out_fields}"        # always asked for: the check below needs it
     parts = []
     for i in range(0, len(oids), chunk):
         p = {"objectIds": ",".join(map(str, oids[i:i + chunk])), "outFields": out_fields}
@@ -47,7 +49,10 @@ def query(url: str, fetch: Fetch, name: str, where: str = "1=1", out_fields: str
             parts.append(pd.DataFrame([f["attributes"] for f in body["features"]]))
     out = pd.concat(parts, ignore_index=True)
     out = gpd.GeoDataFrame(out, crs=4326) if geometry else out
-    got = out[oid_field].nunique() if oid_field in out else len(out)
-    if got != len(oids):
-        raise RuntimeError(f"{name}: got {got} of {len(oids)} features")
+    if oid_field not in out:
+        raise RuntimeError(f"{name}: pages carry no {oid_field}, so completeness cannot be checked; "
+                           "if they were saved before 2026-12-29, delete them and download again")
+    missing, extra = set(oids) - set(out[oid_field]), len(out) - out[oid_field].nunique()
+    if missing or extra:
+        raise RuntimeError(f"{name}: {len(missing)} of {len(oids)} features missing, {extra} repeated")
     return out
